@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Retro 98</title>
+  <!-- 갈무리 픽셀 폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="love.css">
+</head>
+<body>
+
+  <!-- ================= 도트 아이콘 (16×16) ================= -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-computer" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 1h13v1H1zM1 2h1v1H1zM13 2h1v1H13zM1 3h1v1H1zM13 3h1v1H13zM1 4h1v1H1zM13 4h1v1H13zM1 5h1v1H1zM13 5h1v1H13zM1 6h1v1H1zM13 6h1v1H13zM1 7h1v1H1zM13 7h1v1H13zM1 8h1v1H1zM13 8h1v1H13zM1 9h13v1H1zM6 10h4v1H6zM5 11h1v1H5zM10 11h1v1H10zM3 12h10v1H3zM3 13h1v1H3zM12 13h1v1H12zM3 14h10v1H3z"/><path fill="#fff" stroke="none" d="M2 2h11v1H2zM2 3h1v1H2zM12 3h1v1H12zM2 4h1v1H2zM12 4h1v1H12zM2 5h1v1H2zM12 5h1v1H12zM2 6h1v1H2zM12 6h1v1H12zM2 7h1v1H2zM12 7h1v1H12zM2 8h11v1H2z"/><path fill="#8a827e" stroke="none" d="M14 2h1v1H14zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM14 9h1v1H14zM2 10h4v1H2zM10 10h5v1H10z"/><path fill="#3a64c8" stroke="none" d="M3 3h9v1H3zM3 4h1v1H3zM6 4h6v1H6zM3 5h1v1H3zM5 5h7v1H5zM3 6h9v1H3zM3 7h9v1H3z"/><path fill="#9cc0f2" stroke="none" d="M4 4h2v1H4zM4 5h1v1H4z"/><path fill="#c9c0bb" stroke="none" d="M6 11h4v1H6zM4 13h8v1H4z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 2h5v1H1zM1 3h1v1H1zM6 3h1v1H6zM1 4h1v1H1zM7 4h8v1H7zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h1v1H1zM14 10h1v1H14zM1 11h1v1H1zM14 11h1v1H14zM1 12h1v1H1zM14 12h1v1H14zM1 13h14v1H1z"/><path fill="#c99a2e" stroke="none" d="M2 3h4v1H2zM2 4h5v1H2zM2 12h12v1H2z"/><path fill="#f2d36b" stroke="none" d="M2 5h12v1H2zM2 6h1v1H2zM13 6h1v1H13zM2 7h12v1H2zM2 8h12v1H2zM2 9h12v1H2zM2 10h12v1H2zM2 11h12v1H2z"/><path fill="#fff" stroke="none" d="M3 6h10v1H3z"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 2h5v1H1zM1 3h1v1H1zM6 3h1v1H6zM8 3h5v1H8zM1 4h1v1H1zM7 4h2v1H7zM12 4h3v1H12zM1 5h1v1H1zM7 5h1v1H7zM14 5h1v1H14zM1 6h1v1H1zM6 6h1v1H6zM14 6h1v1H14zM1 7h1v1H1zM5 7h11v1H5zM1 8h1v1H1zM4 8h1v1H4zM15 8h1v1H15zM1 9h1v1H1zM3 9h1v1H3zM14 9h1v1H14zM1 10h1v1H1zM3 10h1v1H3zM14 10h1v1H14zM1 11h2v1H1zM13 11h1v1H13zM1 12h2v1H1zM13 12h1v1H13zM1 13h13v1H1z"/><path fill="#c99a2e" stroke="none" d="M2 3h4v1H2zM2 4h5v1H2zM2 5h5v1H2zM13 5h1v1H13zM2 6h4v1H2zM13 6h1v1H13zM2 7h3v1H2zM2 8h2v1H2zM2 9h1v1H2zM2 10h1v1H2z"/><path fill="#fff" stroke="none" d="M9 4h3v1H9zM8 5h1v1H8zM12 5h1v1H12zM7 6h6v1H7z"/><path fill="#8a827e" stroke="none" d="M9 5h3v1H9z"/><path fill="#f2d36b" stroke="none" d="M5 8h10v1H5zM4 9h10v1H4zM4 10h10v1H4zM3 11h10v1H3zM3 12h10v1H3z"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M3 1h8v1H3zM3 2h1v1H3zM10 2h2v1H10zM3 3h1v1H3zM10 3h1v1H10zM12 3h1v1H12zM3 4h1v1H3zM10 4h4v1H10zM3 5h1v1H3zM13 5h1v1H13zM3 6h1v1H3zM13 6h1v1H13zM3 7h1v1H3zM13 7h1v1H13zM3 8h1v1H3zM13 8h1v1H13zM3 9h1v1H3zM13 9h1v1H13zM3 10h1v1H3zM13 10h1v1H13zM3 11h1v1H3zM13 11h1v1H13zM3 12h1v1H3zM13 12h1v1H13zM3 13h11v1H3z"/><path fill="#fff" stroke="none" d="M4 2h6v1H4zM4 3h6v1H4zM11 3h1v1H11zM4 4h1v1H4zM9 4h1v1H9zM4 5h9v1H4zM4 6h1v1H4zM12 6h1v1H12zM4 7h9v1H4zM4 8h1v1H4zM12 8h1v1H12zM4 9h9v1H4zM4 10h1v1H4zM10 10h3v1H10zM4 11h9v1H4zM4 12h9v1H4z"/><path fill="#8a827e" stroke="none" d="M5 4h4v1H5zM5 6h7v1H5zM5 8h7v1H5zM5 10h5v1H5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 3h14v1H1zM1 4h1v1H1zM3 4h1v1H3zM12 4h1v1H12zM14 4h1v1H14zM1 5h1v1H1zM4 5h1v1H4zM11 5h1v1H11zM14 5h1v1H14zM1 6h1v1H1zM5 6h1v1H5zM10 6h1v1H10zM14 6h1v1H14zM1 7h1v1H1zM6 7h1v1H6zM9 7h1v1H9zM14 7h1v1H14zM1 8h1v1H1zM7 8h2v1H7zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h1v1H1zM14 10h1v1H14zM1 11h1v1H1zM14 11h1v1H14zM1 12h14v1H1z"/><path fill="#fff" stroke="none" d="M2 4h1v1H2zM4 4h8v1H4zM13 4h1v1H13zM2 5h2v1H2zM5 5h6v1H5zM12 5h2v1H12zM2 6h3v1H2zM6 6h4v1H6zM11 6h3v1H11zM2 7h4v1H2zM10 7h4v1H10zM2 8h5v1H2zM9 8h5v1H9zM2 9h12v1H2zM2 10h12v1H2zM2 11h12v1H2z"/><path fill="#9C321F" stroke="none" d="M7 7h2v1H7z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M6 1h4v1H6zM2 2h12v1H2zM2 3h1v1H2zM13 3h1v1H13zM2 4h12v1H2zM3 5h1v1H3zM12 5h1v1H12zM3 6h1v1H3zM12 6h1v1H12zM3 7h1v1H3zM12 7h1v1H12zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM3 12h10v1H3z"/><path fill="#c9c0bb" stroke="none" d="M3 3h10v1H3zM5 5h1v1H5zM7 5h1v1H7zM9 5h1v1H9zM11 5h1v1H11zM5 6h1v1H5zM7 6h1v1H7zM9 6h1v1H9zM11 6h1v1H11zM5 7h1v1H5zM7 7h1v1H7zM9 7h1v1H9zM11 7h1v1H11zM5 8h1v1H5zM7 8h1v1H7zM9 8h1v1H9zM11 8h1v1H11zM5 9h1v1H5zM7 9h1v1H7zM9 9h1v1H9zM11 9h1v1H11zM5 10h1v1H5zM7 10h1v1H7zM9 10h1v1H9zM11 10h1v1H11zM5 11h1v1H5zM7 11h1v1H7zM9 11h1v1H9zM11 11h1v1H11z"/><path fill="#fff" stroke="none" d="M4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM10 5h1v1H10zM4 6h1v1H4zM6 6h1v1H6zM8 6h1v1H8zM10 6h1v1H10zM4 7h1v1H4zM6 7h1v1H6zM8 7h1v1H8zM10 7h1v1H10zM4 8h1v1H4zM6 8h1v1H6zM8 8h1v1H8zM10 8h1v1H10zM4 9h1v1H4zM6 9h1v1H6zM8 9h1v1H8zM10 9h1v1H10zM4 10h1v1H4zM6 10h1v1H6zM8 10h1v1H8zM10 10h1v1H10zM4 11h1v1H4zM6 11h1v1H6zM8 11h1v1H8zM10 11h1v1H10z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M5 1h6v1H5zM3 2h2v1H3zM11 2h2v1H11zM2 3h1v1H2zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h2v1H3zM11 12h2v1H11zM5 13h6v1H5z"/><path fill="#3a64c8" stroke="none" d="M5 2h3v1H5zM10 2h1v1H10zM3 3h4v1H3zM10 3h3v1H10zM3 4h1v1H3zM6 4h2v1H6zM9 4h4v1H9zM2 5h1v1H2zM7 5h4v1H7zM13 5h1v1H13zM2 6h2v1H2zM7 6h3v1H7zM13 6h1v1H13zM2 7h3v1H2zM7 7h3v1H7zM13 7h1v1H13zM2 8h9v1H2zM12 8h2v1H12zM2 9h4v1H2zM8 9h6v1H8zM3 10h2v1H3zM9 10h4v1H9zM3 11h3v1H3zM8 11h5v1H8zM5 12h6v1H5z"/><path fill="#3f9a55" stroke="none" d="M8 2h2v1H8zM7 3h3v1H7zM4 4h2v1H4zM8 4h1v1H8zM3 5h4v1H3zM11 5h2v1H11zM4 6h3v1H4zM10 6h3v1H10zM5 7h2v1H5zM10 7h3v1H10zM11 8h1v1H11zM6 9h2v1H6zM5 10h4v1H5zM6 11h2v1H6z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M2 2h3v1H2zM9 2h3v1H9zM1 3h1v1H1zM5 3h1v1H5zM8 3h1v1H8zM12 3h1v1H12zM0 4h1v1H0zM6 4h2v1H6zM13 4h1v1H13zM0 5h1v1H0zM13 5h1v1H13zM0 6h1v1H0zM13 6h1v1H13zM0 7h1v1H0zM13 7h1v1H13zM1 8h1v1H1zM12 8h1v1H12zM2 9h1v1H2zM11 9h1v1H11zM3 10h1v1H3zM10 10h1v1H10zM4 11h1v1H4zM9 11h1v1H9zM5 12h1v1H5zM8 12h1v1H8zM6 13h2v1H6z"/><path fill="#9C321F" stroke="none" d="M2 3h3v1H2zM9 3h3v1H9zM1 4h1v1H1zM4 4h2v1H4zM8 4h5v1H8zM1 5h1v1H1zM3 5h10v1H3zM1 6h12v1H1zM1 7h12v1H1zM2 8h10v1H2zM3 9h8v1H3zM4 10h6v1H4zM5 11h4v1H5zM6 12h2v1H6z"/><path fill="#d0604a" stroke="none" d="M2 4h1v1H2z"/><path fill="#fff" stroke="none" d="M3 4h1v1H3zM2 5h1v1H2z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M5 1h9v1H5zM5 2h1v1H5zM13 2h1v1H13zM5 3h9v1H5zM5 4h2v1H5zM12 4h2v1H12zM5 5h2v1H5zM12 5h2v1H12zM5 6h2v1H5zM12 6h2v1H12zM5 7h2v1H5zM12 7h2v1H12zM2 8h5v1H2zM9 8h5v1H9zM1 9h1v1H1zM6 9h1v1H6zM8 9h1v1H8zM13 9h1v1H13zM1 10h1v1H1zM6 10h1v1H6zM8 10h1v1H8zM13 10h1v1H13zM2 11h4v1H2zM9 11h4v1H9z"/><path fill="#9C321F" stroke="none" d="M6 2h7v1H6zM2 9h4v1H2zM9 9h4v1H9zM2 10h4v1H2zM9 10h4v1H9z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 1h14v1H1zM1 2h1v1H1zM14 2h1v1H14zM1 3h1v1H1zM14 3h1v1H14zM1 4h1v1H1zM14 4h1v1H14zM1 5h1v1H1zM14 5h1v1H14zM1 6h1v1H1zM14 6h1v1H14zM1 7h1v1H1zM14 7h1v1H14zM1 8h1v1H1zM14 8h1v1H14zM1 9h1v1H1zM14 9h1v1H14zM1 10h1v1H1zM14 10h1v1H14zM1 11h1v1H1zM14 11h1v1H14zM1 12h1v1H1zM14 12h1v1H14zM1 13h14v1H1z"/><path fill="#fff" stroke="none" d="M2 2h12v1H2zM2 3h1v1H2zM13 3h1v1H13zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM2 12h12v1H2z"/><path fill="#9cc0f2" stroke="none" d="M3 3h10v1H3zM3 4h7v1H3zM12 4h1v1H12zM3 5h7v1H3zM12 5h1v1H12zM3 6h10v1H3zM3 7h3v1H3zM7 7h6v1H7zM3 8h2v1H3zM8 8h5v1H8zM3 9h1v1H3zM9 9h1v1H9zM11 9h2v1H11zM12 10h1v1H12z"/><path fill="#f2d36b" stroke="none" d="M10 4h2v1H10zM10 5h2v1H10z"/><path fill="#3f9a55" stroke="none" d="M6 7h1v1H6zM5 8h3v1H5zM4 9h5v1H4zM10 9h1v1H10zM3 10h9v1H3zM3 11h10v1H3z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M12 1h2v1H12zM11 2h1v1H11zM14 2h1v1H14zM10 3h1v1H10zM14 3h1v1H14zM9 4h1v1H9zM11 4h1v1H11zM13 4h1v1H13zM8 5h1v1H8zM12 5h1v1H12zM7 6h1v1H7zM11 6h1v1H11zM6 7h1v1H6zM10 7h1v1H10zM5 8h1v1H5zM9 8h1v1H9zM4 9h1v1H4zM8 9h1v1H8zM3 10h1v1H3zM7 10h1v1H7zM3 11h1v1H3zM6 11h1v1H6zM2 12h4v1H2zM2 13h2v1H2z"/><path fill="#9C321F" stroke="none" d="M12 2h2v1H12zM11 3h3v1H11zM12 4h1v1H12z"/><path fill="#fff" stroke="none" d="M10 4h1v1H10zM11 5h1v1H11z"/><path fill="#f2d36b" stroke="none" d="M9 5h2v1H9zM8 6h3v1H8zM7 7h3v1H7zM6 8h3v1H6zM5 9h3v1H5zM5 10h2v1H5z"/><path fill="#c9c0bb" stroke="none" d="M4 10h1v1H4zM4 11h2v1H4z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 2h14v1H1zM1 3h1v1H1zM14 3h1v1H14zM1 4h1v1H1zM14 4h1v1H14zM1 5h1v1H1zM3 5h4v1H3zM14 5h1v1H14zM1 6h1v1H1zM3 6h1v1H3zM6 6h1v1H6zM14 6h1v1H14zM1 7h1v1H1zM3 7h1v1H3zM6 7h1v1H6zM14 7h1v1H14zM1 8h1v1H1zM3 8h1v1H3zM6 8h1v1H6zM14 8h1v1H14zM1 9h1v1H1zM3 9h4v1H3zM14 9h1v1H14zM1 10h1v1H1zM14 10h1v1H14zM1 11h14v1H1z"/><path fill="#9C321F" stroke="none" d="M2 3h12v1H2zM4 8h2v1H4z"/><path fill="#fff" stroke="none" d="M2 4h12v1H2zM2 5h1v1H2zM7 5h2v1H7zM13 5h1v1H13zM2 6h1v1H2zM7 6h7v1H7zM2 7h1v1H2zM7 7h2v1H7zM12 7h2v1H12zM2 8h1v1H2zM7 8h7v1H7zM2 9h1v1H2zM7 9h2v1H7zM13 9h1v1H13zM2 10h12v1H2z"/><path fill="#8a827e" stroke="none" d="M9 5h4v1H9zM9 7h3v1H9zM9 9h4v1H9z"/><path fill="#f4c7c3" stroke="none" d="M4 6h2v1H4zM4 7h2v1H4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#111" stroke="none" d="M1 1h13v1H1zM0 2h1v1H0zM14 2h1v1H14zM0 3h1v1H0zM14 3h1v1H14zM0 4h1v1H0zM14 4h1v1H14zM0 5h1v1H0zM14 5h1v1H14zM0 6h1v1H0zM14 6h1v1H14zM0 7h1v1H0zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM1 10h4v1H1zM7 10h7v1H7zM4 11h1v1H4zM6 11h1v1H6zM4 12h2v1H4z"/><path fill="#f7c9d3" stroke="none" d="M1 2h13v1H1zM1 3h1v1H1zM4 3h10v1H4zM1 4h1v1H1zM3 4h11v1H3zM1 5h13v1H1zM1 6h2v1H1zM5 6h2v1H5zM9 6h2v1H9zM13 6h1v1H13zM1 7h2v1H1zM5 7h2v1H5zM9 7h2v1H9zM13 7h1v1H13zM1 8h13v1H1zM1 9h12v1H1zM6 10h1v1H6z"/><path fill="#fff" stroke="none" d="M2 3h2v1H2zM2 4h1v1H2z"/><path fill="#9C321F" stroke="none" d="M3 6h2v1H3zM7 6h2v1H7zM11 6h2v1H11zM3 7h2v1H3zM7 7h2v1H7zM11 7h2v1H11z"/><path fill="#d998a6" stroke="none" d="M13 9h1v1H13zM5 10h1v1H5zM5 11h1v1H5z"/></symbol>
+  </svg>
+
+  <!-- ================= 바탕화면 ================= -->
+  <main id="desktop">
+
+    <!-- 왼쪽 바탕화면 아이콘 -->
+    <ul class="icons">
+      <li><button class="icon" data-open="win-main" data-tab="home"><svg><use href="#i-heart"/></svg><span>우리.exe</span></button></li>
+      <li><button class="icon" data-open="win-main" data-tab="diary"><svg><use href="#i-folder"/></svg><span>기록장</span></button></li>
+      <li><button class="icon" data-open="win-profile"><svg><use href="#i-card"/></svg><span>프로필</span></button></li>
+      <li><button class="icon" data-open="win-gallery"><svg><use href="#i-photo"/></svg><span>사진첩</span></button></li>
+      <li><button class="icon" data-open="win-music"><svg><use href="#i-note"/></svg><span>음악</span></button></li>
+      <li><button class="icon" data-open="win-letter"><svg><use href="#i-paper"/></svg><span>편지.txt</span></button></li>
+      <li><button class="icon" data-open="win-chat"><svg><use href="#i-chat"/></svg><span>메신저</span></button></li>
+      <li><button class="icon" data-open="win-main" data-tab="guest"><svg><use href="#i-mail"/></svg><span>받은편지함</span></button></li>
+      <li><button class="icon" data-open="win-trash"><svg><use href="#i-trash"/></svg><span>휴지통</span></button></li>
+      <li><button class="icon" data-open="win-links"><svg><use href="#i-globe"/></svg><span>인터넷</span></button></li>
+      <li><button class="icon" data-open="win-paint"><svg><use href="#i-pencil"/></svg><span>그림판</span></button></li>
+    </ul>
+
+    <!-- ---------- 메모.txt (알림 문구) ---------- -->
+    <section class="win txt" id="win-say" data-title="메모.txt" style="left:110px; top:420px; width:320px;" hidden>
+      <header class="win-title">
+        <h2><svg class="ti"><use href="#i-paper"/></svg><span class="txt-name">메모.txt</span></h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body txt-body">
+        <h3 class="txt-name">메모.txt</h3>
+        <p id="say-text"></p>
+      </div>
+    </section>
+
+    <!-- ---------- 편지.txt ---------- -->
+    <section class="win txt" id="win-letter" data-title="편지.txt" style="left:900px; top:20px; width:340px; height:270px;">
+      <header class="win-title">
+        <h2><svg class="ti"><use href="#i-paper"/></svg><span class="letter-name">편지.txt</span></h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body txt-body">
+        <h3 class="letter-name">편지.txt</h3>
+        <p id="letter-text"></p>
+      </div>
+    </section>
+
+    <!-- ---------- 휴지통에서 복원한 파일 보기 ---------- -->
+    <section class="win txt" id="win-file" data-title="파일" style="left:380px; top:90px; width:340px; height:270px;" hidden>
+      <header class="win-title">
+        <h2><svg class="ti"><use id="file-ti" href="#i-paper"/></svg><span id="file-wtitle">파일</span></h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body txt-body">
+        <h3 id="file-name">파일</h3>
+        <div class="file-img prot" id="file-img" hidden></div>
+        <p id="file-text"></p>
+      </div>
+    </section>
+
+    <!-- ---------- 메신저 ---------- -->
+    <section class="win" id="win-chat" data-title="메신저" style="left:440px; top:30px; width:380px;" hidden>
+      <header class="win-title">
+        <h2><svg class="ti"><use href="#i-chat"/></svg><span id="chat-wtitle">메신저</span></h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="chat-head">
+        <span class="chat-faces" id="chat-faces"></span>
+        <b id="chat-names">A ♥ B</b>
+        <span class="chat-online">● 접속 중</span>
+      </div>
+      <div class="win-body chat-body" id="chat-body"></div>
+      <div class="chat-input">
+        <div class="chat-field" aria-disabled="true">두 사람만 쓸 수 있는 대화방이에요</div>
+        <button class="chat-send" id="chat-send" aria-disabled="true">전송</button>
+      </div>
+    </section>
+
+    <!-- ---------- 음악 ---------- -->
+    <section class="win" id="win-music" data-title="홈페이지 테마곡" style="left:900px; top:300px; width:300px;" hidden>
+      <header class="win-title">
+        <h2><svg class="ti"><use href="#i-note"/></svg>홈페이지 테마곡</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body mp">
+        <div class="mp-screen" id="mp-screen"><div class="mp-cover prot" id="mp-cover"></div><div id="yt"></div></div>
+        <p class="mp-title" id="mp-title"></p>
+        <p class="mp-artist" id="mp-artist"></p>
+        <div class="mp-time"><span id="mp-cur">0:00</span><input type="range" id="mp-seek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="mp-dur">0:00</span></div>
+        <div class="mp-btns">
+          <button class="btn mp-b" id="mp-prev" aria-label="이전 곡">◀◀</button>
+          <button class="btn mp-b big" id="mp-play" aria-label="재생">▶</button>
+          <button class="btn mp-b" id="mp-next" aria-label="다음 곡">▶▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 사진첩 ---------- -->
+    <section class="win" id="win-gallery" data-title="사진첩" style="left:200px; top:30px; width:480px; height:600px;" hidden>
+      <header class="win-title">
+        <h2><svg class="ti"><use href="#i-photo"/></svg><span id="g-wtitle">사진첩</span></h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="g-bar">
+        <b id="g-name"></b>
+        <div class="g-prog"><i id="g-fill"></i></div>
+        <span id="g-count">0 / 0</span>
+        <button class="g-auto" id="g-auto" title="자동 넘기기">▶</button>
+      </div>
+      <div class="win-body g-stage" id="g-stage">
+        <button class="g-nav prev" id="g-prev" aria-label="이전 사진">‹</button>
+        <button class="g-nav next" id="g-next" aria-label="다음 사진">›</button>
+      </div>
+      <footer class="statusbar"><span id="g-cap"></span><span id="g-tags"></span></footer>
+    </section>
+
+    <!-- ---------- 창 1 : 로딩 (입력하기) ---------- -->
+    <section class="win" id="win-loading" data-title="입력하기" style="left:140px; top:24px; width:560px;">
+      <header class="win-title">
+        <h2>입력하기</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body loading">
+        <div class="copy-anim">
+          <svg class="ico-lg"><use href="#i-folder-open"/></svg>
+          <svg class="paper"><use href="#i-paper"/></svg>
+          <svg class="ico-lg"><use href="#i-folder"/></svg>
+        </div>
+        <p class="big-label" id="load-label">입력하기</p>
+        <div class="load-row">
+          <div class="progress" id="progress"></div>
+          <button class="btn" id="load-cancel">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 창 2 : windows 메뉴 다이얼로그 ---------- -->
+    <section class="win" id="win-menu" data-title="windows" style="left:380px; top:330px; width:520px;" hidden>
+      <header class="win-title">
+        <h2>windows</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body dlg">
+        <svg class="ico-lg"><use href="#i-computer"/></svg>
+        <form id="menu-form">
+          <p class="q">어디로 갈까요?</p>
+          <label class="radio"><input type="radio" name="go" value="win-main" data-tab="diary" checked><span>타임라인</span></label>
+          <label class="radio"><input type="radio" name="go" value="win-main" data-tab="album"><span>앨범</span></label>
+          <label class="radio"><input type="radio" name="go" value="win-main" data-tab="us"><span>우리 둘</span></label>
+          <label class="radio"><input type="radio" name="go" value="win-main" data-tab="guest"><span>방명록</span></label>
+          <div class="btn-row">
+            <button class="btn" type="submit">Yes</button>
+            <button class="btn" type="button" id="menu-no">No</button>
+            <button class="btn" type="button" id="menu-help">Help</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ---------- 메인 창 : 우리.exe (내용은 love-data.js 에서 고쳐요) ---------- -->
+    <section class="win" id="win-main" data-title="우리.exe" style="left:120px; top:20px;">
+      <header class="win-title">
+        <h2>♥ 우리.exe</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <nav class="menubar tabs">
+        <button data-go="home"><u>H</u>홈</button>
+        <button data-go="diary"><u>D</u>기록</button>
+        <button data-go="album"><u>P</u>앨범</button>
+        <button data-go="anniv"><u>A</u>기념일</button>
+        <button data-go="us"><u>W</u>프로필</button>
+        <button data-go="guest"><u>G</u>방명록</button>
+      </nav>
+      <div class="addr-bar">주소 <span id="addr">C:\우리\홈\</span></div>
+      <div class="win-body main-body">
+
+        <!-- 홈 -->
+        <div class="tab home" data-tab="home">
+          <div class="dday-box">
+            <div id="names"></div>
+            <p class="dday-line">함께한 지<span id="dday-num">0</span>일째</p>
+            <span id="since"></span>
+            <span id="next-anniv"></span>
+          </div>
+          <div>
+            <h3 class="sec-title">최근 기록</h3>
+            <ul class="recent" id="recent"></ul>
+          </div>
+          <div>
+            <h3 class="sec-title">MEMO</h3>
+            <!-- 문구와 할 일은 love-data.js 의 memo 에서 고쳐요 -->
+            <div class="memo memo-pin"><span class="pin">📌</span><span id="memo-pin-text">핀 옆에 적을 문구</span></div>
+            <ul class="memo memo-todo" id="memo-todo"></ul>
+          </div>
+        </div>
+
+        <!-- 기록 -->
+        <div class="tab" data-tab="diary" hidden>
+          <h3 class="sec-title">타임라인</h3>
+          <ul class="rec-list" id="rec-list"></ul>
+        </div>
+
+        <!-- 기념일 -->
+        <div class="tab" data-tab="anniv" hidden>
+          <h3 class="sec-title">기념일</h3>
+          <ul class="anniv-list" id="anniv-list"></ul>
+        </div>
+
+        <!-- 앨범 -->
+        <div class="tab" data-tab="album" hidden>
+          <h3 class="sec-title">앨범</h3>
+          <div class="album-bar">
+            <div class="chips" id="album-tags"></div>
+            <div class="seg" id="album-view"><button class="on" data-view="grid">▦ 모아보기</button><button data-view="log">≡ 로그</button></div>
+          </div>
+          <div id="album-box"></div>
+        </div>
+
+        <!-- 방명록 -->
+        <div class="tab guest" data-tab="guest" hidden>
+          <h3 class="sec-title">방명록</h3>
+          <ul class="msgs" id="msgs"></ul>
+          <button class="btn btn-sm gb-more" id="gb-more" type="button" hidden>더 보기</button>
+          <p class="gb-status" id="gb-status" aria-live="polite"></p>
+          <form class="bubble bubble-pink write" id="guest-form">
+            <input id="gb-name" maxlength="12" placeholder="이름" required>
+            <input id="gb-site" class="gb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <textarea id="gb-text" maxlength="120" placeholder="입력하기" required></textarea>
+            <button class="btn btn-sm" type="submit">보내기</button>
+          </form>
+        </div>
+      </div>
+      <footer class="statusbar"><span id="rec-count">0 object(s)</span><span id="status-dday"></span><span id="last-up">Last Updated</span></footer>
+    </section>
+
+    <!-- ---------- 프로필 창 ---------- -->
+    <section class="win" id="win-profile" data-title="프로필" style="left:60px; top:20px;" hidden>
+      <header class="win-title">
+        <h2>프로필</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body pf-wrap" id="pf-wrap">
+        <div class="pf-size" id="pf-size"><div class="pf-canvas" id="pf-canvas"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------- 창 5 : 휴지통 ---------- -->
+    <section class="win" id="win-trash" data-title="Recycle Bin" style="left:300px; top:60px; width:440px;" hidden>
+      <header class="win-title">
+        <h2>✿ Recycle Bin</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <nav class="menubar"><button id="trash-empty" title="휴지통 비우기">File</button><span>Edit</span><span>View</span><span>Help</span></nav>
+      <div class="win-body trash">
+        <div class="cols"><span>Name</span><span>Original</span></div>
+        <ul class="trash-list" id="trash-list"></ul>
+      </div>
+      <footer class="statusbar"><span id="trash-count">0 object(s)</span><span id="trash-size">0 bytes</span></footer>
+    </section>
+
+    <!-- ---------- 창 6 : 그림판 ---------- -->
+    <section class="win theme-blue" id="win-paint" data-title="untitled - Paint" style="left:260px; top:40px; width:560px; height:460px;" hidden>
+      <header class="win-title">
+        <h2>untitled - Paint</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <nav class="menubar"><button id="paint-save">File</button><button id="paint-clear">Edit</button><span>View</span><span>Image</span><span>Options</span><span>Help</span></nav>
+      <div class="win-body paint">
+        <div class="tools" id="tools">
+          <button class="tool on" data-tool="pencil" title="연필">✎</button>
+          <button class="tool" data-tool="brush" title="붓">✿</button>
+          <button class="tool" data-tool="eraser" title="지우개">▭</button>
+          <button class="tool" data-tool="spray" title="스프레이">✺</button>
+          <div class="cur-color" id="cur-color"></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
+        <div class="palette" id="palette"></div>
+      </div>
+      <footer class="statusbar"><span>For Help, click Help Topics on the Help Menu</span><span>File=저장 · Edit=지우기</span></footer>
+    </section>
+
+    <!-- ---------- 창 7 : 인터넷 (검색 화면) ---------- -->
+    <section class="win" id="win-links" data-title="인터넷" style="left:420px; top:140px; width:420px;" hidden>
+      <header class="win-title">
+        <h2>인터넷 - 검색</h2>
+        <div class="ctrls"><button class="ctrl" data-act="min" aria-label="최소화"></button><button class="ctrl" data-act="max" aria-label="최대화"></button><button class="ctrl" data-act="close" aria-label="닫기"></button></div>
+      </header>
+      <div class="web-bar">주소 <span class="web-addr" id="web-addr">http://www.example.com/</span></div>
+      <div class="web-fav">
+        <b>즐겨찾기</b>
+        <!-- href 에 실제 주소를 넣어 주세요 -->
+        <!-- 준비가 되면 <span class="link off"> 를 <a class="link" href="주소" target="_blank" rel="noopener"> 로 바꾸고 <em>준비중</em> 을 지워 주세요 -->
+        <span class="link off"><svg><use href="#i-globe"/></svg>X (트위터)<em>준비중</em></span>
+        <span class="link off"><svg><use href="#i-folder"/></svg>노션 포트폴리오<em>준비중</em></span>
+        <span class="link off"><svg><use href="#i-paper"/></svg>블로그<em>준비중</em></span>
+        <span class="link off"><svg><use href="#i-mail"/></svg>이메일<em>준비중</em></span>
+      </div>
+      <div class="win-body web-page">
+        <div class="web-home" id="web-home">
+          <h3 class="web-logo" id="web-logo"><span>우</span><span>리</span><span>둘</span></h3>
+          <form class="web-form" id="web-form" autocomplete="off">
+            <input id="web-q" type="text" placeholder="검색어를 입력하세요" aria-label="검색어">
+            <button type="submit">검색</button>
+          </form>
+        </div>
+        <div class="web-res" id="web-res" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 작업표시줄 ================= -->
+  <footer id="taskbar">
+    <button class="start" id="start-btn"><svg><use href="#i-heart"/></svg>시작</button>
+    <div class="tasks" id="tasks"></div>
+    <div class="tb-music" id="tb-music">
+      <button class="tb-thumb" id="tb-thumb" title="음악 창 열기"></button>
+      <div class="tb-info"><b id="tb-title"></b><small id="tb-artist"></small></div>
+      <button class="tb-b" id="tb-prev" aria-label="이전 곡">◀◀</button>
+      <button class="tb-b" id="tb-play" aria-label="재생">▶</button>
+      <button class="tb-b" id="tb-next" aria-label="다음 곡">▶▶</button>
+    </div>
+    <div class="tray">
+      <span class="ime"><b>A</b><b>U</b><b>漢</b></span>
+      <span class="clock" id="clock">오후 2:03</span>
+    </div>
+  </footer>
+
+  <!-- 시작 메뉴 -->
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="side">Retro<b>98</b></div>
+    <ul>
+      <li><button data-open="win-main" data-tab="home"><svg><use href="#i-heart"/></svg>우리.exe</button></li>
+      <li><button data-open="win-main" data-tab="diary"><svg><use href="#i-folder"/></svg>기록장</button></li>
+      <li><button data-open="win-profile"><svg><use href="#i-card"/></svg>프로필</button></li>
+      <li><button data-open="win-gallery"><svg><use href="#i-photo"/></svg>사진첩</button></li>
+      <li><button data-open="win-music"><svg><use href="#i-note"/></svg>음악</button></li>
+      <li><button data-open="win-letter"><svg><use href="#i-paper"/></svg>편지.txt</button></li>
+      <li><button data-open="win-chat"><svg><use href="#i-chat"/></svg>메신저</button></li>
+      <li><button data-open="win-main" data-tab="guest"><svg><use href="#i-mail"/></svg>받은편지함</button></li>
+      <li><button data-open="win-menu"><svg><use href="#i-globe"/></svg>길찾기.exe</button></li>
+      <li class="sep"></li>
+      <li><button id="shutdown-btn"><svg><use href="#i-computer"/></svg>시스템 종료...</button></li>
+    </ul>
+  </div>
+
+  <!-- 사진 보기 -->
+  <div class="viewer" id="viewer" hidden>
+    <div class="vwin win active">
+      <header class="win-title">
+        <h2 id="v-title">사진 보기</h2>
+        <div class="ctrls"><button class="ctrl" data-act="close" id="v-close" aria-label="닫기"></button></div>
+      </header>
+      <div class="win-body v-stage" id="v-stage"></div>
+      <div class="v-foot">
+        <button class="btn" id="v-prev">◀</button>
+        <p id="v-cap"></p>
+        <button class="btn" id="v-next">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 종료 화면 -->
+  <div class="shutdown" id="shutdown" hidden>
+    <p>이제 컴퓨터를 꺼도 안전합니다.</p>
+    <small>클릭하면 다시 켜져요 ♥</small>
+  </div>
+
+  <script src="love-data.js"></script>
+  <script src="script.js"></script>
+  <script src="love.js"></script>
+  <script src="faces.js"></script>
+  <script src="messenger.js"></script>
+  <script src="search.js"></script>
+  <script type="module" src="guestbook.js"></script>
+</body>
+</html>

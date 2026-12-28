@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060c16">
+  <title>CONSOLE.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+  <link rel="stylesheet" href="void.css">
+  <style>
+    /* 로딩 화면: 글자 선택 · 길게 누르기 메뉴 · 끌기 · 누를 때 번착임 막기 */
+    #boot { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; outline: none; }
+    #boot * { -webkit-user-select: none; user-select: none; }
+    #boot ::selection { background: transparent; }
+  </style>
+</head>
+<body>
+
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <!-- ================= 부팅 화면 ================= -->
+  <div id="boot" role="button" tabindex="0" aria-label="눌러서 접속">
+    <pre id="boot-log"></pre>
+    <p class="boot-tap" id="boot-tap" hidden>▶ 화면을 눌러 접속하세요_</p>
+  </div>
+
+  <!-- ================= 위쪽 메뉴 ================= -->
+  <nav class="top">
+    <button id="theme-btn" title="네온 깜빡임 켜고 끄기">[◐]</button>
+    <button data-open="profile">[PROFILE]</button>
+    <button data-open="guest">[GUEST]</button>
+  </nav>
+
+  <!-- ================= 콘솔 ================= -->
+  <main class="console" id="console">
+
+    <!-- ===== 왼쪽 열 ===== -->
+    <section class="col col-l">
+      <div class="readout"><span id="date-now">00. 00. 00. 00:00</span><span class="clock-ico">◷</span><span id="visit">D+0000</span></div>
+
+      <figure class="w w-map">
+        <figcaption class="wh"><b>DISTRICT 07 MAP</b><i>rain 0.82</i></figcaption>
+        <canvas id="cv-map" width="300" height="140"></canvas>
+        <div class="wf"><span>00°00'N 000°00'E</span><span>z 0-9</span></div>
+      </figure>
+
+      <div class="row2">
+        <figure class="w w-player">
+          <div class="pod-screen">
+            <span id="pod-time">▶ 0:00</span>
+            <span class="pod-title"><i id="pod-title">NO SIGNAL</i></span>
+            <span class="pod-bar"><i id="pod-fill"></i></span>
+          </div>
+          <div class="pod-wheel">
+            <button class="pw up" id="pod-menu" aria-label="음악 정보">MENU</button>
+            <button class="pw lf" id="pod-prev" aria-label="이전 곡">◀◀</button>
+            <button class="pw rt" id="pod-next" aria-label="다음 곡">▶▶</button>
+            <button class="pw dn" id="pod-play" aria-label="재생">▶❚❚</button>
+            <span class="pod-hub"></span>
+          </div>
+          <span class="pod-tag">PLAYER</span>
+          <audio id="audio" preload="none"></audio>
+        </figure>
+        <figure class="w w-fft">
+          <figcaption class="wh"><b>FFT 24 BIN</b><i>dB</i></figcaption>
+          <canvas id="cv-fft" width="160" height="150"></canvas>
+          <div class="wf"><span>0Hz</span><span>12k</span></div>
+        </figure>
+      </div>
+
+      <figure class="w w-cal">
+        <figcaption class="wh"><b id="cal-title">2026.12</b><i><button id="cal-prev" aria-label="이전 달">[◀]</button><button id="cal-next" aria-label="다음 달">[▶]</button></i></figcaption>
+        <table class="cal"><thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody id="cal-body"></tbody></table>
+        <div class="wf"><span id="cal-note">— </span></div>
+      </figure>
+
+      <div class="chips-row" id="chips-row" aria-hidden="true"></div>
+      <p class="node">NODE 0x0707 // REV 2.0</p>
+    </section>
+
+    <!-- ===== 가운데 열 ===== -->
+    <section class="col col-c">
+      <h1 class="title" id="title">VOID.exe</h1>
+      <p class="sub" id="sub">two signals in the neon rain...</p>
+      <div class="stage" id="stage">
+        <canvas id="cv-art" width="440" height="230" aria-hidden="true"></canvas>
+        <img id="main-img" alt="" hidden>
+        <span class="stage-tag" id="stage-tag" hidden></span>
+      </div>
+
+      <div class="w notice">
+        <div class="wh"><b>NOTICE <span id="nt-n">1/1</span></b><i><button id="nt-prev" aria-label="이전 공지">[◀]</button> <span id="nt-date"></span> <button id="nt-next" aria-label="다음 공지">[▶]</button></i></div>
+        <p id="nt-text"></p>
+      </div>
+
+      <ul class="apps" id="apps">
+        <li><button data-open="profile"><svg><use href="#ic-card"/></svg>PROFILE</button></li>
+        <li><button data-open="log"><svg><use href="#ic-log"/></svg>LOG</button></li>
+        <li><button data-open="archive"><svg><use href="#ic-photo"/></svg>ARCHIVE</button></li>
+        <li><button data-open="signal"><svg><use href="#ic-chat"/></svg>SIGNAL</button></li>
+        <li><button data-open="letter"><svg><use href="#ic-mail"/></svg>LETTER</button></li>
+        <li><button data-open="term"><svg><use href="#ic-term"/></svg>TERMINAL</button></li>
+        <li><button data-open="dates"><svg><use href="#ic-cal"/></svg>DATES</button></li>
+        <li><button data-open="guest"><svg><use href="#ic-book"/></svg>GUEST</button></li>
+      </ul>
+      <div class="ruler" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== 오른쪽 열 ===== -->
+    <section class="col col-r">
+      <div class="readout ctl">
+        <span>GLOW <button id="glow-dn" aria-label="빛 줄이기">[-]</button> <b id="glow-v">04</b> <button id="glow-up" aria-label="빛 늘리기">[+]</button></span>
+        <span>GRAIN <button data-grain="0">[0]</button><button data-grain="1">[1]</button><button data-grain="2">[2]</button></span>
+      </div>
+
+      <figure class="w w-banner">
+        <figcaption class="wh"><b>BANNER</b><i>二人信號</i></figcaption>
+        <div class="banner"><span id="banner-txt"></span></div>
+      </figure>
+      <div class="barcode" aria-hidden="true"></div>
+
+      <figure class="w w-radar">
+        <figcaption class="wh"><b>SIGNAL SCOPE AZ 000-359</b><i class="rec">● REC</i></figcaption>
+        <canvas id="cv-radar" width="300" height="170"></canvas>
+        <div class="wf"><span id="rd-a">A ---</span><span id="rd-d">DIST ---</span><span id="rd-b">B ---</span></div>
+      </figure>
+
+      <div class="row2">
+        <figure class="w w-ecg">
+          <figcaption class="wh"><b>PULSE</b><i id="bpm">72</i></figcaption>
+          <canvas id="cv-ecg" width="160" height="90"></canvas>
+          <div class="wf"><span>BPM</span><span>♥</span></div>
+        </figure>
+        <figure class="w w-reg">
+          <figcaption class="wh"><b>REG</b><i>0x07</i></figcaption>
+          <div class="reg" id="reg"></div>
+          <div class="wf"><span>8bit</span><span>LE</span></div>
+        </figure>
+      </div>
+
+      <figure class="w w-wave">
+        <figcaption class="wh"><b>STANDING WAVE n=2</b><i>A/B</i></figcaption>
+        <canvas id="cv-wave" width="300" height="80"></canvas>
+        <div class="wf"><span>f0 440Hz</span><span id="sync-v">SYNC 92%</span></div>
+      </figure>
+
+      <div class="next-bar">
+        <span class="nb-ico" aria-hidden="true">✕</span>
+        <div><span class="nb-track"><i id="nb-fill"></i></span><small id="nb-txt">NEXT ---</small></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 창 ================= -->
+  <div class="dim" id="dim" hidden></div>
+  <section class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <header class="win-bar"><h2 id="win-title">WINDOW</h2><button id="win-x" aria-label="닫기">[✕]</button></header>
+    <div class="win-body" id="win-body">
+
+      <div class="pane" data-pane="profile">
+        <div class="dossier" id="dossier"></div>
+      </div>
+
+      <div class="pane" data-pane="log">
+        <h3 class="pane-h"><i></i>PLAY LOG</h3>
+        <ul class="plog" id="plog"></ul>
+        <h3 class="pane-h"><i></i>TIMELINE</h3>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+
+      <div class="pane" data-pane="archive">
+        <div class="arch-bar">
+          <div class="chips" id="chips"></div>
+          <div class="arch-menu" id="arch-menu">
+            <button type="button" id="arch-btn" aria-haspopup="true" aria-expanded="false"><span id="arch-cur">PICTURE</span><i aria-hidden="true">▾</i></button>
+            <ul id="arch-list" hidden>
+              <li><button type="button" data-v="picture" class="on">PICTURE</button></li>
+              <li><button type="button" data-v="checklist">CHECKLIST</button></li>
+              <li><button type="button" data-v="au">AU</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <div class="check" id="check" hidden></div>
+        <div class="gallery" id="au" hidden></div>
+      </div>
+
+      <div class="pane" data-pane="signal">
+        <div class="chat-head" id="chat-head"></div>
+        <div class="chat" id="chat"></div>
+      </div>
+
+      <div class="pane" data-pane="letter">
+        <p class="letter" id="letter" tabindex="0" role="button" aria-label="눌러서 암호 풀기"></p>
+        <p class="letter-hint" id="letter-hint">▶ 눌러서 복호화</p>
+      </div>
+
+      <div class="pane" data-pane="term">
+        <pre class="term" id="term-out"></pre>
+        <form class="term-in" id="term-form" autocomplete="off">
+          <label for="term-cmd">@user</label>
+          <input id="term-cmd" spellcheck="false" autocapitalize="off" placeholder="help">
+        </form>
+      </div>
+
+      <div class="pane" data-pane="dates">
+        <ul class="anniv" id="anniv-all"></ul>
+      </div>
+
+      <div class="pane" data-pane="guest">
+        <form class="gb-form" id="gb-form">
+          <input id="gb-name" maxlength="12" placeholder="NAME" required>
+          <input id="gb-site" class="gb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <textarea id="gb-text" maxlength="150" placeholder="메시지를 송신하세요" required></textarea>
+          <button class="btn" type="submit">TRANSMIT ▶</button>
+        </form>
+        <p class="gb-status" id="gb-status" aria-live="polite"></p>
+        <ul class="gb-list" id="gb-list"></ul>
+        <button class="btn gb-more" id="gb-more" type="button" hidden>LOAD MORE</button>
+      </div>
+    </div>
+    <footer class="win-foot"><span id="win-path">C:\VOID\</span><span id="win-count">0 ITEMS</span></footer>
+  </section>
+
+  <!-- 그림 크게 보기 -->
+  <div class="viewer" id="viewer" hidden>
+    <button class="v-x" id="v-close" aria-label="닫기">[✕]</button>
+    <button class="v-nav prev" id="v-prev" aria-label="이전">[◀]</button>
+    <figure><img id="v-img" alt=""><figcaption id="v-cap"></figcaption></figure>
+    <button class="v-nav next" id="v-next" aria-label="다음">[▶]</button>
+  </div>
+
+  <!-- ================= 도트 아이콘 ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 17c.8-2.3 2-3 3.5-3s2.7.7 3.5 3M14 9h5M14 12h5M14 15h3" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+      <symbol id="ic-log" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 2v4h4M9 10h7M9 13h7M9 16h5M9 19h3" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+      <symbol id="ic-photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 18l6-6 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="9" r="2" fill="currentColor"/></symbol>
+      <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M2 4h20v12H10l-5 4v-4H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h1M11.5 10h1M16 10h1" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6l10 7 10-7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 15.5l2-1.5 2 1.5-2 2z" fill="currentColor"/></symbol>
+      <symbol id="ic-term" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h20M5 11l3 2.5L5 16M10 16h5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5"/><path d="M12 18.5l-3-3a1.6 1.6 0 0 1 3-1.2 1.6 1.6 0 0 1 3 1.2z" fill="currentColor"/></symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24"><path d="M2 5c4-1.5 7-1 10 1v15c-3-2-6-2.5-10-1zM22 5c-4-1.5-7-1-10 1v15c3-2 6-2.5 10-1z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 9h4M15 12h4" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="ic-bot" viewBox="0 0 16 14"><path fill="currentColor" d="M2 1h1v1H2zM13 1h1v1h-1zM3 2h1v1H3zM12 2h1v1h-1zM3 3h10v1H3zM2 4h12v1H2zM1 5h14v6H1zM2 11h12v1H2zM3 12h3v1H3zM10 12h3v1h-3zM0 7h1v2H0zM15 7h1v2h-1z"/><path fill="#0a0710" d="M4 6h2v2H4zM10 6h2v2h-2zM6 9h4v1H6z"/><path fill="#fff" d="M4 6h1v1H4zM10 6h1v1h-1z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="void-data.js"></script>
+  <script src="void.js"></script>
+  <script type="module" src="guestbook.js"></script>
+</body>
+</html>
