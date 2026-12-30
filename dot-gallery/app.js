@@ -8,7 +8,7 @@ const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createEl
 const KEEP = 'dot-tickets', EVERY = 50, STEP = 4;
 const clock = { on: !matchMedia('(prefers-reduced-motion:reduce)').matches, shift: 0 };
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('.'); };
-const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], pattern: 'none', title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE', name: '', date: today(), stickers: [] });
+const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], side: '', ink: '', dot: '', pattern: 'none', title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE', name: '', date: today(), stickers: [] });
 const full = t => ({ ...fresh(), ...t, stickers: (t.stickers ?? []).map(s => ({ ...s })) });
 const say = t => { $('msg').textContent = t; };
 const photoOf = async t => t.kind === 'photo' && t.photo ? loadPhoto(t.photo).catch(() => null) : null;
@@ -22,6 +22,10 @@ const store = list => { try { localStorage.setItem(KEEP, JSON.stringify(list)); 
 // ---------- 만들기 ----------
 let now = fresh(), img = null, picked = -1, tab = '프로필', base = canvas(W * FINE, H * FINE), waiting = false;
 const board = $('board');
+const picker = { key: '', h: 0, s: 0, v: 0 };
+const AUTO = { side: '끝쪽', ink: '글자', dot: '무늬' }, LISTS = { hair: HAIR, scarf: SCARF, eyes: EYES };
+const isOwn = k => k in AUTO ? !!now[k] : k in LISTS ? typeof now[k] === 'string' : !(k === 'back' ? BACK : COLORS).includes(now[k]);
+const colorOf = k => k in LISTS && typeof now[k] === 'number' ? LISTS[k][now[k]][1] : now[k] || '#' + theme(now)[k].map(v => v.toString(16).padStart(2, '0')).join('');
 function draw() {                                // 여러 번 불려도 한 화면에 한 번만 그려요
   if (waiting) return;
   waiting = true;
@@ -39,7 +43,12 @@ function sync() {                                // 고른 것을 화면의 버�
   for (const b of all('#kinds button')) b.setAttribute('aria-pressed', b.dataset.kind === now.kind);
   for (const d of all('.only')) d.hidden = !d.classList.contains(now.kind);
   for (const k of ['hair', 'scarf', 'eyes', 'back', 'color', 'pattern']) for (const b of $(k).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === String(now[k]));
-  $('own').value = now.color; $('own').parentNode.setAttribute('aria-pressed', !COLORS.includes(now.color));
+  for (const b of all('.own')) {                 // 직접 고른 색은 버튼 가운데에 보여 줘요
+    const on = isOwn(b.dataset.key); b.setAttribute('aria-pressed', on);
+    b.firstChild.style.background = on || b.dataset.key in AUTO ? colorOf(b.dataset.key) : 'none';
+    b.setAttribute('aria-expanded', picker.key === b.dataset.key);
+  }
+  for (const b of all('.auto')) b.setAttribute('aria-pressed', !now[b.dataset.key]);
   $('dots').value = 24 - now.size; $('ndots').textContent = Math.ceil(PW / now.size) + '칸';
   $('zoom').value = now.zoom; $('nzoom').textContent = Math.round(now.zoom * 100) + '%';
   for (const k in TEXTS) if ($('t-' + k).value !== now[k]) $('t-' + k).value = now[k];
@@ -51,7 +60,7 @@ function sync() {                                // 고른 것을 화면의 버�
 const set = o => { Object.assign(now, o); say(''); sync(); };
 
 for (const s of all('section')) {
-  const b = el('button', { textContent: s.dataset.tab, onclick() { tab = s.dataset.tab; tabs(); sync(); } });
+  const b = el('button', { textContent: s.dataset.tab, onclick() { tab = s.dataset.tab; closePicker(); tabs(); sync(); } });
   b.setAttribute('role', 'tab'); $('tabs').append(b);
 }
 function tabs() {
@@ -60,12 +69,54 @@ function tabs() {
 }
 function swatches(key, list) {
   list.forEach((o, i) => {
-    const [name, color] = Array.isArray(o) ? o : [o, o], b = el('button', { title: name, onclick: () => set({ [key]: Array.isArray(o) ? i : o }) });
+    const [name, color] = Array.isArray(o) ? o : [o, o], b = el('button', { title: name, onclick() { closePicker(); set({ [key]: Array.isArray(o) ? i : o }); } });
     b.dataset.v = Array.isArray(o) ? i : o; b.style.background = color; b.setAttribute('aria-label', name); $(key).append(b);
   });
 }
 swatches('hair', HAIR); swatches('scarf', SCARF); swatches('eyes', EYES); swatches('back', BACK); swatches('color', COLORS);
-$('color').append(el('label', { title: '직접 고르기' }, el('input', { type: 'color', id: 'own', ariaLabel: '티켓 색 직접 고르기', oninput() { set({ color: this.value }); } })));
+
+// ---------- 색 직접 고르기 ----------
+// 네모 : 가로는 진하기, 세로는 밝기. 아래 막대는 색상
+const ownButton = (key, name) => { const b = el('button', { className: 'own', title: name + ' 직접 고르기', onclick: () => openPicker(key, b) }, el('i')); b.dataset.key = key; b.setAttribute('aria-label', name + ' 직접 고르기'); return b; };
+for (const [k, name] of [['hair', '머리 색'], ['scarf', '스카프 색'], ['eyes', '눈 색'], ['back', '배경 색'], ['color', '티켓 색']]) $(k).append(ownButton(k, name));
+for (const k in AUTO) {
+  const b = el('button', { className: 'auto', textContent: '자동', onclick() { closePicker(); set({ [k]: '' }); } }); b.dataset.key = k; b.setAttribute('aria-label', AUTO[k] + ' 자동');
+  $('parts').append(el('div', {}, el('span', { textContent: AUTO[k] }), b, ownButton(k, AUTO[k] + ' 색')));
+}
+const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+function toHSV([r, g, b]) { const a = Math.max(r, g, b), d = a - Math.min(r, g, b); return [toHSL([r, g, b])[0], a ? d / a : 0, a / 255]; }
+const fromHSV = (h, s, v) => { const l = v * (1 - s / 2), m = Math.min(l, 1 - l); return fromHSL(h, m ? (v - l) / m : 0, l); };
+function openPicker(key, b) {
+  if (picker.key === key) { closePicker(); return sync(); }
+  picker.key = key; [picker.h, picker.s, picker.v] = toHSV(rgb(colorOf(key)));
+  b.closest('.opts,.parts').after($('picker')); $('picker').hidden = false; showPicker(); sync();
+  $('picker').scrollIntoView({ block: 'nearest' });
+}
+function closePicker() { picker.key = ''; $('picker').hidden = true; }
+function showPicker(typing) {
+  const hex = toHex(fromHSV(picker.h, picker.s, picker.v));
+  $('area').style.backgroundColor = `hsl(${picker.h} 100% 50%)`;
+  $('dotmark').style.left = picker.s * 100 + '%'; $('dotmark').style.top = (1 - picker.v) * 100 + '%'; $('dotmark').style.background = hex;
+  $('hue').value = picker.h; if (!typing) $('hexa').value = hex;
+  $('area').setAttribute('aria-valuetext', `진하기 ${Math.round(picker.s * 100)}%, 밝기 ${Math.round(picker.v * 100)}%`);
+  return hex;
+}
+const pickColor = o => { Object.assign(picker, o); set({ [picker.key]: showPicker() }); };
+const inBox = v => Math.min(1, Math.max(0, v));
+$('area').onpointerdown = $('area').onpointermove = e => {
+  if (e.type === 'pointerdown') $('area').setPointerCapture(e.pointerId); else if (!$('area').hasPointerCapture(e.pointerId)) return;
+  const r = $('area').getBoundingClientRect(); pickColor({ s: inBox((e.clientX - r.left) / r.width), v: inBox(1 - (e.clientY - r.top) / r.height) });
+};
+$('area').onkeydown = e => {
+  const d = { ArrowLeft: [-.02, 0], ArrowRight: [.02, 0], ArrowUp: [0, .02], ArrowDown: [0, -.02] }[e.key];
+  if (d) { e.preventDefault(); pickColor({ s: inBox(picker.s + d[0]), v: inBox(picker.v + d[1]) }); }
+};
+$('hue').oninput = e => pickColor({ h: +e.target.value });
+$('hexa').oninput = e => {
+  const m = e.target.value.trim().match(/^#?([0-9a-f]{6})$/i); if (!m) return;
+  [picker.h, picker.s, picker.v] = toHSV(rgb(m[1])); showPicker(true); set({ [picker.key]: '#' + m[1].toLowerCase() });
+};
+$('hexa').onblur = () => showPicker();
 for (const k in PATTERNS) {
   const c = canvas(56, 32), x = c.getContext('2d');
   x.fillStyle = '#ffd9e3'; x.fillRect(0, 0, 56, 32); x.fillStyle = '#ff9dbb';
@@ -156,11 +207,11 @@ board.onkeydown = e => {
 const any = a => a[Math.random() * a.length | 0], num = a => Math.random() * a.length | 0;
 $('random').onclick = () => {
   const kinds = Object.keys(STICKERS);
-  picked = -1;
-  set({ hair: num(HAIR), scarf: num(SCARF), eyes: num(EYES), back: any(BACK.slice(0, -1)), color: any(COLORS), pattern: any(Object.keys(PATTERNS)),
+  picked = -1; closePicker();
+  set({ side: '', ink: '', dot: '', hair: num(HAIR), scarf: num(SCARF), eyes: num(EYES), back: any(BACK.slice(0, -1)), color: any(COLORS), pattern: any(Object.keys(PATTERNS)),
     stickers: [[112, 14], [276, 14], [254, 60], [102, 94], [334, 20]].filter(() => Math.random() < .55).map(([x, y]) => ({ t: any(kinds), x, y })) });
 };
-function begin(t) { now = t; picked = -1; tab = '프로필'; tabs(); say(''); sync(); }
+function begin(t) { closePicker(); now = t; picked = -1; tab = '프로필'; tabs(); say(''); sync(); }
 $('reset').onclick = () => begin({ ...fresh(), id: now.id });
 $('save').onclick = () => {
   if (now.kind === 'photo' && !now.photo) { if (img?.url) now.photo = img.url; else return say('사진을 준비하는 중이에요. 잠시 뒤에 다시 눌러 주세요.'); }

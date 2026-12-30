@@ -39,14 +39,21 @@ function fromHSL(h, s, l) {
   return [f(0), f(8), f(4)];
 }
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-function theme(hex) {
-  const main = rgb(hex), [h, s, l] = toHSL(main), dark = l < .5;
-  return { main, side: fromHSL(h, s, dark ? l - .07 : l - .075), ink: dark ? mix(main, [255, 255, 255], .86) : fromHSL(h, Math.min(.42, s * .55), .34),
-    dot: mix(main, [255, 255, 255], dark ? .1 : .38) };
+// 끝쪽·글자·무늬 색은 따로 고르지 않으면 티켓 색에 맞춰 정해요
+function theme(t) {
+  const main = rgb(t.color), [h, s, l] = toHSL(main), dark = l < .5;
+  return { main, side: t.side ? rgb(t.side) : fromHSL(h, s, dark ? l - .07 : l - .075), ink: t.ink ? rgb(t.ink) : dark ? mix(main, [255, 255, 255], .86) : fromHSL(h, Math.min(.42, s * .55), .34),
+    dot: t.dot ? rgb(t.dot) : mix(main, [255, 255, 255], dark ? .1 : .38) };
 }
 const HUES = { h: 45, r: 4, e: 250 };            // 원래 색의 색상
+// 목록의 번호면 그 색, 직접 고른 색(#......)이면 원래 색과의 차이를 배수로 바꿔요
+function tone(list, v) {
+  if (typeof v === 'number') return list[v] ?? list[0];
+  const [h, s, l] = toHSL(rgb(v)), [, s0, l0] = toHSL(rgb(list[0][1]));
+  return ['', v, h, s / s0, Math.max(.3, l / l0)];
+}
 function faceColors(t) {
-  const pick = { h: HAIR[t.hair], r: SCARF[t.scarf], e: EYES[t.eyes] };
+  const pick = { h: tone(HAIR, t.hair), r: tone(SCARF, t.scarf), e: tone(EYES, t.eyes) };
   return FACE_COLORS.map((c, i) => {
     const o = pick[FACE.kinds[i]];
     if (!o || o[2] === undefined) return c;
@@ -150,7 +157,7 @@ for (const k in STICKERS) {
 // ---------- 티켓 한 장 ----------
 const flat = canvas(W, H), fx = flat.getContext('2d');
 function render(t, img, scale = FINE, to = canvas(W * scale, H * scale)) {
-  const c = theme(t.color), on = (PATTERNS[t.pattern] ?? PATTERNS.none)[1], text = drawTexts(t), d = fx.createImageData(W, H), sideDot = mix(c.side, c.dot, .5);
+  const c = theme(t), on = (PATTERNS[t.pattern] ?? PATTERNS.none)[1], text = drawTexts(t), d = fx.createImageData(W, H), sideDot = t.dot ? c.dot : mix(c.side, c.dot, .5);
   // 틀에 그려 둔 글자와 밑줄을 보일지. 문구와 내용을 둘 다 비우면 밑줄도 사라져요
   const keep = { 3: true, 6: t.title === BAKED.title, 7: t.no === BAKED.no, 8: t.nameLabel === BAKED.nameLabel, 9: t.dateLabel === BAKED.dateLabel, 10: !!(t.nameLabel || t.name), 11: !!(t.dateLabel || t.date) };
   const set = (i, v) => { d.data[i * 4] = v[0]; d.data[i * 4 + 1] = v[1]; d.data[i * 4 + 2] = v[2]; d.data[i * 4 + 3] = 255; };

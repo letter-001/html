@@ -4,7 +4,7 @@
 <title>도트 티켓 만들기</title>
 <!-- 갈무리 픽셀 폰트 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <nav class="top"><a href="#make">만들기</a><a href="#gallery">갤러리</a><button id="play">정지</button></nav>
 
@@ -33,6 +33,7 @@
 
   <section data-tab="티켓">
     <h2>색</h2><div class="opts" id="color"></div>
+    <div class="parts" id="parts"></div>
     <h2>무늬</h2><div class="tiles" id="pattern"></div>
   </section>
 
@@ -53,6 +54,13 @@
     <div class="line"><button id="drop">고른 스티커 지우기</button><p>붙인 뒤 티켓 위에서 끌어 옮겨요</p></div>
   </section>
 
+  <!-- 색 직접 고르기 : 누른 색 바로 아래로 옮겨 가며 써요 -->
+  <div id="picker" hidden>
+    <div id="area" tabindex="0" role="slider" aria-label="진하기와 밝기"><i id="dotmark"></i></div>
+    <input type="range" id="hue" min="0" max="359" aria-label="색상">
+    <input id="hexa" maxlength="7" autocomplete="off" spellcheck="false" aria-label="색 코드">
+  </div>
+
   <p id="msg" role="status"></p>
   <div class="save"><button id="random">랜덤</button><button id="reset">처음으로</button><button id="save">저장</button></div>
 </main>
@@ -64,6 +72,6 @@
 <script src="data/options.js?v=1"></script>
 <script src="data/samples.js?v=1"></script>
 <script src="save.js?v=3"></script>
-<script src="ticket.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="ticket.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body></html>

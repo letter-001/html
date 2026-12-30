@@ -36,10 +36,20 @@ input[type=range]::-moz-range-thumb{width:18px;height:22px;border-radius:0;backg
 .line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:14px;color:var(--soft)}
 .line button{border:2px solid var(--line);background:#fff}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:8px}
-.opts button,.opts label{position:relative;width:44px;height:44px;min-height:0;padding:0;border:2px solid #4a3a4030;box-shadow:inset 0 0 0 3px #fff}
+.opts button,.own{position:relative;width:44px;height:44px;min-height:0;padding:0;border:2px solid #4a3a4030;box-shadow:inset 0 0 0 3px #fff}
 .opts [aria-pressed=true]{outline:3px solid var(--pink);outline-offset:0}
-.opts label{display:grid;place-items:center;background:conic-gradient(#ff9d9d,#ffe48f,#a5e8b0,#9fd4ff,#d3b3ff,#ff9d9d);cursor:pointer}
-.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+button.own{justify-content:center;background:conic-gradient(#ff7d7d,#ffe06a,#7fe08f,#6fc0ff,#c08bff,#ff7d7d)}
+.own i{width:20px;height:20px}
+.parts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:14px}
+.parts div{display:flex;align-items:center;gap:8px}
+.parts .auto{border:2px solid var(--line);background:#fff;font-size:14px}
+.parts .own[aria-pressed=true]{outline:3px solid var(--pink)}
+/* 네모 색 고르기 */
+#picker{scroll-margin:170px 0 84px;display:grid;gap:4px;max-width:400px;margin:12px 0 4px;padding:12px;border:2px solid var(--line);background:#fff}
+#area{position:relative;height:170px;margin:8px;touch-action:none;cursor:crosshair;background-image:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,transparent)}
+#dotmark{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+#hue{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red) center/100% 18px no-repeat}
+#hexa{justify-self:start;width:120px;height:44px;padding:0 10px;border:2px solid var(--line);border-radius:0;color:var(--ink);font:16px Galmuri11,monospace;-webkit-user-select:text;user-select:text}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .tiles canvas{image-rendering:pixelated;max-width:100%}
 .texts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
