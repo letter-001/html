@@ -8,7 +8,7 @@ const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createEl
 const KEEP = 'dot-tickets', EVERY = 50, STEP = 4;
 const clock = { on: !matchMedia('(prefers-reduced-motion:reduce)').matches, shift: 0 };
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('.'); };
-const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], pattern: 'none', title: 'TICKET', no: '01', name: '', date: today(), stickers: [] });
+const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], pattern: 'none', title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE', name: '', date: today(), stickers: [] });
 const full = t => ({ ...fresh(), ...t, stickers: (t.stickers ?? []).map(s => ({ ...s })) });
 const say = t => { $('msg').textContent = t; };
 const photoOf = async t => t.kind === 'photo' && t.photo ? loadPhoto(t.photo).catch(() => null) : null;
@@ -175,7 +175,7 @@ $('save').onclick = () => {
 let justSaved = '', items = [];
 const near = new IntersectionObserver(es => { for (const e of es) { const o = e.target.item; o.seen = e.isIntersecting; if (o.seen) paint(o); else o.base = null; } }, { rootMargin: '200px' });
 async function paint(o) {
-  const p = await photoOf(o.t); await loadFonts([o.t.title, o.t.name, o.t.date, o.t.no].join(''));
+  const p = await photoOf(o.t); await loadFonts(Object.keys(TEXTS).map(k => o.t[k]).join(''));
   if (!o.seen) return;
   o.base = render(o.t, p); shine(o.still, o.base, 0); shine(o.move, o.base, clock.shift);
 }
@@ -198,7 +198,7 @@ function gallery() {
         el('div', {}, o.still, el('div', {}, png, copy('코드 복사', b => stillCode(shine(canvas(1, 1), b, 0))))),
         el('div', {}, o.move, el('div', {}, gif, copy('움직이는 코드 복사', moveCode)))),
       el('div', { className: 'act' },
-        el('button', { className: 'edit', textContent: '수정', async onclick() { img = await photoOf(t); if (img) img.url = t.photo; photoIcon(); begin(full(t)); location.hash = 'make'; loadFonts(t.title + t.name + t.date + t.no).then(draw); } }),
+        el('button', { className: 'edit', textContent: '수정', async onclick() { img = await photoOf(t); if (img) img.url = t.photo; photoIcon(); begin(full(t)); location.hash = 'make'; loadFonts(Object.keys(TEXTS).map(k => t[k]).join('')).then(draw); } }),
         el('button', { textContent: '삭제', onclick() {
           if (this.sure && Date.now() - this.sure < 3000) { store(tickets.filter(x => x.id !== t.id)); if (now.id === t.id) now.id = ''; gallery(); return; }
           this.sure = Date.now(); flash(this, '한 번 더 눌러 삭제');

@@ -18,6 +18,11 @@ function readRows(rows, w) {
   return Int8Array.from(out);
 }
 const AREA = readRows(FRAME, W);                 // 0 바깥 1 본체 2 끝쪽 3 글자 4 절취선 5 프로필 6 제목 7 번호
+// 8 NAME 글자, 9 DATE 글자, 10 이름 밑줄, 11 날짜 밑줄
+AREA.forEach((a, i) => {
+  const x = i % W, y = i / W | 0;
+  if (a === 3 && x > 124 && x < 275 && y > 66) AREA[i] = (y < 90 ? 8 : 10) + (x > 200 ? 1 : 0);
+});
 const FACE_DOTS = readRows(FACE.rows, FACE.w), FACE_COLORS = FACE.colors.split(',').map(rgb);
 
 // ---------- 색 ----------
@@ -117,11 +122,13 @@ function profile(t, img) {
 const ink = canvas(W, H), ix = ink.getContext('2d', { willReadFrequently: true });
 const TEXTS = {                                  // 쓸 자리와, 길면 차례로 줄여 볼 글꼴
   title: { x: 128, y: 50, w: 146, fonts: ['bold 24px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'] },
+  nameLabel: { x: 128, y: 81, w: 72, fonts: ['bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'] },
+  dateLabel: { x: 208, y: 81, w: 64, fonts: ['bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'] },
   name: { x: 129, y: 97, w: 64, fonts: ['12px Galmuri11', '10px Galmuri9', '8px Galmuri7'] },
   date: { x: 209, y: 97, w: 61, fonts: ['12px Galmuri11', '10px Galmuri9', '8px Galmuri7'] },
   no: { x: 307, y: 74, w: 50, fonts: ['bold 24px Galmuri11', 'bold 12px Galmuri11', '8px Galmuri7'] },
 };
-const BAKED = { title: 'TICKET', no: '01' };     // 이 글자일 때는 티켓 틀에 그려 둔 도트를 써요
+const BAKED = { title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE' };     // 이 글자일 때는 티켓 틀에 그려 둔 도트를 써요
 const loadFonts = text => Promise.all([...new Set(Object.values(TEXTS).flatMap(t => t.fonts))].map(f => document.fonts.load(f, text || 'A').catch(() => {})));
 function drawTexts(t) {
   ix.clearRect(0, 0, W, H); ix.fillStyle = '#000';
@@ -144,12 +151,14 @@ for (const k in STICKERS) {
 const flat = canvas(W, H), fx = flat.getContext('2d');
 function render(t, img, scale = FINE, to = canvas(W * scale, H * scale)) {
   const c = theme(t.color), on = (PATTERNS[t.pattern] ?? PATTERNS.none)[1], text = drawTexts(t), d = fx.createImageData(W, H), sideDot = mix(c.side, c.dot, .5);
+  // 틀에 그려 둔 글자와 밑줄을 보일지. 문구와 내용을 둘 다 비우면 밑줄도 사라져요
+  const keep = { 3: true, 6: t.title === BAKED.title, 7: t.no === BAKED.no, 8: t.nameLabel === BAKED.nameLabel, 9: t.dateLabel === BAKED.dateLabel, 10: !!(t.nameLabel || t.name), 11: !!(t.dateLabel || t.date) };
   const set = (i, v) => { d.data[i * 4] = v[0]; d.data[i * 4 + 1] = v[1]; d.data[i * 4 + 2] = v[2]; d.data[i * 4 + 3] = 255; };
   for (let i = 0; i < AREA.length; i++) {
     const a = AREA[i];
     if (!a || a === 5) continue;
     if (a === 4) set(i, [255, 255, 255]);
-    else if (a === 3 || text[i * 4 + 3] > 127 || (a === 6 && t.title === BAKED.title) || (a === 7 && t.no === BAKED.no)) set(i, c.ink);
+    else if (keep[a] || text[i * 4 + 3] > 127) set(i, c.ink);
     else { const side = a === 2 || a === 7, dot = on(i % W, i / W | 0); set(i, side ? dot ? sideDot : c.side : dot ? c.dot : c.main); }
   }
   for (const s of t.stickers) for (const [x, y, v] of ART[s.t]?.dots ?? []) {
