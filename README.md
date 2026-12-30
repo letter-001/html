@@ -1,7 +1,7 @@
 # html
 
 개인 홈페이지로 쓰던 페이지에서 내용만 빼고 틀만 올려둔 저장소입니다.
-Claude AI를 이용해서 만들었습니다.
+개발 과정에서 Claude AI를 사용하였습니다.
 
 미리보기: https://letter-001.github.io/html/
 
