@@ -1,4 +1,4 @@
-/* 방명록 (윈도우 버전). 맥 버전의 모양은 mac-desktop/index.html 안에 있어요 */
+/* 방명록 */
 .chat{display:flex;flex:1;min-height:0}
 @media(min-width:820px){#guest{height:600px}}
 .chat button{text-align:left}

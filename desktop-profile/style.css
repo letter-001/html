@@ -128,8 +128,6 @@ time{flex:none;padding:0 8px;font-size:13px;line-height:28px;box-shadow:inset 2p
 .menu a{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 8px;text-decoration:none}
 .menu a:hover,.menu a:focus-visible{background:var(--main)}
 .menu .px{width:32px;height:32px;object-fit:contain}
-.menu .pw{margin-top:4px;border-top:2px solid var(--ink);font-weight:700}
-.menu .pw .px{color:#d9483b;padding:4px}
 
 @media(max-width:819px){
   .icons{row-gap:12px}.icons a{font-size:12px;white-space:nowrap}

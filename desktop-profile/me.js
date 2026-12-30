@@ -349,8 +349,6 @@ document.addEventListener('pointerdown',e=>{
   addEventListener('pointermove',mv);addEventListener('pointerup',()=>removeEventListener('pointermove',mv),{once:true});
 });
 wide.addEventListener('change',()=>location.reload());
-// 전원 버튼 : 맥 버전으로 넘어가요
-{const a=el('a',{href:'../mac-desktop/',className:'pw'},'맥으로 전환');a.insertAdjacentHTML('afterbegin','<svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 2h2v1h-2zM4 3h1v1h-1zM7 3h2v1h-2zM11 3h1v1h-1zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM12 5h2v1h-2zM2 6h1v1h-1zM7 6h2v1h-2zM13 6h1v1h-1zM1 7h2v1h-2zM7 7h2v1h-2zM13 7h2v1h-2zM1 8h2v1h-2zM13 8h2v1h-2zM1 9h2v1h-2zM13 9h2v1h-2zM1 10h2v1h-2zM13 10h2v1h-2zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM12 12h2v1h-2zM3 13h3v1h-3zM10 13h3v1h-3zM5 14h6v1h-6z"/></svg>');menu.querySelector('div').append(a);}
 document.addEventListener('contextmenu',e=>{if(/^(IMG|CANVAS)$/.test(e.target.tagName))e.preventDefault();});
 
 start.prepend(mini('star'));
