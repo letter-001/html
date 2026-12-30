@@ -10,16 +10,24 @@
 html,body{margin:0}
 body{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:repeat(2,1fr);word-break:keep-all}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-section{padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
+section{padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-direction:column;gap:22px;min-width:0}
 h2{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.25}
 p{margin:6px 0 0;font-size:15px;max-width:34em}
-time{display:block;margin-top:8px;font-size:13px}
+details{margin-top:2px;font-size:13px}
+summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+[open] summary::after{transform:rotate(135deg) translate(-2px,2px)}
+.ver{margin:0;padding:0 0 4px;list-style:none;max-width:34em}
+.ver>li{padding:10px 0;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent)}
+.ver b{margin-right:10px;font-size:15px}
+.ver ul{margin:4px 0 0;padding-left:18px}
 .shots{position:relative;padding:0 9% 30px 0;display:block;text-decoration:none}
 .shots img{display:block;width:100%;height:auto}
 .shots .phone{position:absolute;right:0;bottom:0;width:22%}
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-size:15px;text-decoration:none}
-a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 .retro{color:#2b2b30;background:#f1eeec linear-gradient(#dcd5d1 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#e0dad6 1px,transparent 1px),linear-gradient(90deg,#e0dad6 1px,transparent 1px)}
 .retro h2{color:#9C321F}
@@ -45,22 +53,22 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
 .dots .shots img{border:1px solid #e3a9bd;background:#fff}
 .dots .links a{color:#a83a63;background:#fff;border:1px solid #d9638c}
 .dots .links a.go{color:#fff;background:#b8406d}
-.mac{grid-column:1/-1;color:#3a2a00;background:linear-gradient(150deg,#fff7dd,#ffe08c 55%,#ffb877)}
+.mac{color:#3a2a00;background:linear-gradient(150deg,#fff7dd,#ffe08c 55%,#ffb877)}
 .mac .shots img{border-radius:12px;box-shadow:0 14px 34px #5a3a0040}
 .mac .links a{border-radius:24px;color:#3a2a00;background:#ffffffb0}
 .mac .links a.go{background:#3a2a00;color:#fff}
-@media (min-width:821px){.mac{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:1fr 1fr;column-gap:56px}.mac div:first-child{align-self:end}.mac .links{align-self:start}.mac .shots{grid-column:2;grid-row:1/3}}
+/* 맨 앞(가장 최근) 페이지는 넓게 */
+@media (min-width:821px){section:first-of-type{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto;column-gap:56px}section:first-of-type>div:first-child{align-self:end}section:first-of-type .links{align-self:start}section:first-of-type .shots{grid-column:2;grid-row:1/3}}
 @media (max-width:820px){body{grid-template-columns:1fr;grid-template-rows:none}}
 </style>
 </head>
 <body>
 <h1>홈페이지 틀 미리보기</h1>
-<!-- 최신 업데이트 순 : 페이지를 고치면 날짜와 순서를 바꿔 주세요 -->
-<section class="mac">
+<!-- 업데이트 날짜, 버전 기록, 순서는 versions.js 에서 가져옵니다 -->
+<section class="mac" id="mac-desktop">
   <div>
     <h2>Mac Desktop</h2>
     <p>맥 바탕화면 형식의 자기소개 페이지입니다. 독, 통합 검색, 제어 센터, 다크 모드, 방명록을 제공합니다.</p>
-    <time datetime="2026-12-31">업데이트 2026.12.31</time>
   </div>
   <a class="shots" href="mac-desktop/" aria-label="Mac Desktop 사이트 보기">
     <img src="preview/mac-desktop.webp" width="1280" height="800" alt="Mac Desktop PC 화면">
@@ -68,11 +76,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   </a>
   <div class="links"><a class="go" href="mac-desktop/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/mac-desktop">코드 보기</a></div>
 </section>
-<section class="desk">
+<section class="desk" id="desktop-profile">
   <div>
     <h2>Desktop Profile</h2>
     <p>옛 윈도우 바탕화면 형식의 자기소개 페이지입니다. 프로필, 링크, 갤러리, 취향 목록, 방명록을 제공합니다.</p>
-    <time datetime="2026-12-31">업데이트 2026.12.31</time>
   </div>
   <a class="shots" href="desktop-profile/" aria-label="Desktop Profile 사이트 보기">
     <img src="preview/desktop-profile.webp" width="1280" height="800" alt="Desktop Profile PC 화면">
@@ -80,11 +87,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   </a>
   <div class="links"><a class="go" href="desktop-profile/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/desktop-profile">코드 보기</a></div>
 </section>
-<section class="dots">
+<section class="dots" id="dot-gallery">
   <div>
     <h2>Dot Gallery</h2>
     <p>도트 그림을 코드로 표시하는 갤러리입니다. 반사광 티켓, 코드 미리보기, 도트 편집, GIF 저장 기능을 제공합니다.</p>
-    <time datetime="2026-12-30">업데이트 2026.12.30</time>
   </div>
   <a class="shots" href="dot-gallery/" aria-label="Dot Gallery 사이트 보기">
     <img src="preview/dot-gallery.webp" width="1280" height="800" alt="Dot Gallery PC 화면">
@@ -92,11 +98,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   </a>
   <div class="links"><a class="go" href="dot-gallery/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/dot-gallery">코드 보기</a></div>
 </section>
-<section class="retro">
+<section class="retro" id="retro-98">
   <div>
     <h2>Retro 98</h2>
     <p>창을 띄우고 옮길 수 있는 윈도우98풍 커플 페이지입니다. 앨범, 메신저, 그림판, 휴지통을 제공합니다.</p>
-    <time datetime="2026-12-28">업데이트 2026.12.28</time>
   </div>
   <a class="shots" href="retro-98/" aria-label="Retro 98 사이트 보기">
     <img src="preview/retro-98.webp" width="1280" height="800" alt="Retro 98 PC 화면">
@@ -104,11 +109,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   </a>
   <div class="links"><a class="go" href="retro-98/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/retro-98">코드 보기</a></div>
 </section>
-<section class="neon">
+<section class="neon" id="neon-console">
   <div>
     <h2>Neon Console</h2>
     <p>레이더와 파형이 움직이는 사이버펑크 계기판 형식의 페이지입니다. 프로필, 터미널, 암호 편지를 제공합니다.</p>
-    <time datetime="2026-12-28">업데이트 2026.12.28</time>
   </div>
   <a class="shots" href="neon-console/" aria-label="Neon Console 사이트 보기">
     <img src="preview/neon-console.webp" width="1280" height="800" alt="Neon Console PC 화면">
@@ -117,5 +121,16 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   <div class="links"><a class="go" href="neon-console/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/neon-console">코드 보기</a></div>
 </section>
 <footer>개발 과정에서 Claude AI를 사용하였습니다.</footer>
+<script src="versions.js?v=1"></script>
+<script>
+const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
+const foot=document.querySelector('footer'),last=s=>VERSIONS[s.id]?.[0]?.[1]||'';
+[...document.querySelectorAll('section')].sort((a,b)=>last(b).localeCompare(last(a))).forEach(s=>{
+  foot.before(s);
+  if(!last(s))return;
+  s.firstElementChild.append(el('details','',el('summary','','업데이트 '+last(s)),
+    el('ul','ver',...VERSIONS[s.id].map(([v,d,list])=>el('li','',el('b','','v'+v),d,el('ul','',...list.map(t=>el('li','',t))))))));
+});
+</script>
 </body>
 </html>
