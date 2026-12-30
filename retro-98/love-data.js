@@ -101,6 +101,7 @@ window.LOVE = {
 
   // 숨겨진 검색어 — 'help' 를 검색하면 목록이 나와요
   // type : 'text'(기본) · 'person' · 'day' · 'birthday' · 'hearts' · 'faces' · 'secret' · 'blocked'
+  //        'season'(계절 미리보기) · 'party'(축하 화면) · 'open'(창 열기)
   searchWords: [
     { keys: ['A'], type: 'person', who: 0 },
     { keys: ['B'], type: 'person', who: 1 },
@@ -110,6 +111,14 @@ window.LOVE = {
     { keys: ['사랑해'], type: 'hearts', text: '마음이 검색되었어요 ♥' },
     { keys: ['얼굴'], type: 'faces' },
     { keys: ['비밀'], type: 'secret', text: '검색 결과가 없어요…', note: '잠시 뒤에 나타나는 쪽지' },
-    { keys: ['차단'], type: 'blocked', text: '차단된 이유' }
+    { keys: ['차단'], type: 'blocked', text: '차단된 이유' },
+    { keys: ['봄'], type: 'season', season: 'spring' },
+    { keys: ['여름'], type: 'season', season: 'summer' },
+    { keys: ['가을'], type: 'season', season: 'autumn' },
+    { keys: ['겨울'], type: 'season', season: 'winter' },
+    { keys: ['축하'], type: 'party' },
+    { keys: ['당고', '게임'], type: 'open', win: 'win-dango', title: '당고 받기.exe 실행 중…' },
+    { keys: ['운세'], type: 'open', win: 'win-fortune', title: '오늘의 운세 여는 중…' },
+    { keys: ['시간'], type: 'open', win: 'win-time', title: '함께한 시간 여는 중…' }
   ]
 };

@@ -1,0 +1,2 @@
+/* 바탕화면에 내리는 눈. 창보다 뒤 */
+.ss-snow { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }

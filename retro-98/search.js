@@ -127,6 +127,23 @@
       n.style.whiteSpace = 'pre-line';
       out.push(n);
       if (w.note) setTimeout(() => { if (!res.hidden && res.contains(n)) res.append(el('div', 'wr-note', w.note)); }, 1400);
+    } else if (t === 'season') {
+      const name = window.setSeason ? window.setSeason(w.season) : '';
+      const n = el('div', 'wr-none');
+      const icon = { spring: '🌸', summer: '🎆', autumn: '🍁', winter: '❄' }[w.season] || '';
+      n.append(el('div', 'wr-big', name ? `${name} ${icon}` : ''),
+        document.createTextNode(name ? `바탕화면이 ${name} 풍경으로 바뀌었어요.` : '계절을 바꿀 수 없어요.'), el('br'),
+        document.createTextNode('새로고침하면 원래 계절로 돌아와요.'));
+      out.push(n);
+    } else if (t === 'party') {
+      const n = el('div', 'wr-none');
+      const k = window.showParty ? window.showParty(true) : 0;
+      n.append(document.createTextNode(k ? '오늘은 기념일이에요! 🎉' : '축하 화면을 미리 띄웠어요 🎉'));
+      out.push(n);
+    } else if (t === 'open') {
+      const n = el('div', 'wr-none', w.title || '');
+      out.push(n);
+      if (typeof openWin === 'function') setTimeout(() => openWin(w.win), 350);
     } else if (t === 'blocked') {
       const box = el('div', 'wr-warn');
       box.append(el('b', '', '⚠ 이 검색어는 차단되었습니다'), document.createTextNode(w.text || ''));
