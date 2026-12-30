@@ -4,9 +4,9 @@
 <title>갤러리 · 도트 갤러리</title>
 <!-- 갈무리 픽셀 폰트 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head><body>
-<nav class="top"><a href="./">홈</a><a href="gallery.html" aria-current="page">갤러리</a><a href="tickets.html">티켓</a><a href="preview.html">미리보기</a><a href="edit.html">편집</a><button id="play">정지</button></nav>
+<nav class="top"><a href="./">홈</a><a href="gallery.html?v=2" aria-current="page">갤러리</a><a href="tickets.html?v=2">티켓</a><a href="preview.html?v=2">미리보기</a><a href="edit.html?v=2">편집</a><button id="play">정지</button></nav>
 
 <main class="list">
   <div id="tags"></div>
@@ -22,9 +22,9 @@
   <div class="foot"><button id="prev">이전</button><span id="vcount"></span><button id="next">다음</button></div>
 </dialog>
 
-<script src="works.js"></script>
-<script src="draw.js"></script>
-<script src="save.js"></script>
+<script src="works.js?v=2"></script>
+<script src="draw.js?v=2"></script>
+<script src="save.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
