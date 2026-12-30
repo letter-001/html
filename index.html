@@ -45,8 +45,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
 .neon .links a:not(.go):hover{background:rgba(63,193,255,.16)}
 header{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding:8px clamp(18px,4vw,56px);background:#0b1622}
 #by,#dir{height:44px;margin:0;color:#cfeeff;background-color:#16283a;border:1px solid #3b5a75;border-radius:0;font:16px Galmuri11,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
-#by{-webkit-appearance:none;appearance:none;padding:0 38px 0 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23cfeeff' stroke-width='2'%3E%3Cpath d='M1 .5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:11px}
-#by option{color:#cfeeff;background:#16283a}
+.drop{position:relative}
+#by{width:142px;padding:0 14px;text-align:left;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23cfeeff' stroke-width='2'%3E%3Cpath d='M1 .5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:11px}
+#list{position:absolute;z-index:5;top:100%;left:0;right:0;border:1px solid #3b5a75;border-top:0;box-shadow:0 8px 20px #0006}
+#list[hidden]{display:none}
+#list button{display:block;width:100%;height:46px;margin:0;padding:0 14px;border:0;border-top:1px solid #2a4359;text-align:left;color:#cfeeff;background:#16283a;font:inherit;font-size:16px;cursor:pointer}
+#list button:first-child{border-top:0}
+#list [aria-checked=true]{color:#0b1622;background:#7fd7ff}
+#list button:not([aria-checked=true]):hover{background:#21394f}
+#list button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 #dir{width:46px;padding:0;display:grid;place-items:center}
 #by:focus-visible,#dir:focus-visible{outline:2px solid #cfeeff;outline-offset:2px}
 #dir .ar,#dir .ln{transform-box:view-box;transform-origin:50% 50%}
@@ -74,7 +81,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
 <body>
 <h1>홈페이지 틀 미리보기</h1>
 <header>
-  <select id="by" aria-label="정렬 기준"><option value="update">업데이트순</option><option value="deploy">배포순</option></select>
+  <div class="drop">
+    <button id="by" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="list">업데이트순</button>
+    <div id="list" role="menu" aria-label="정렬 기준" hidden><button type="button" role="menuitemradio" data-by="update">업데이트순</button><button type="button" role="menuitemradio" data-by="deploy">배포순</button></div>
+  </div>
   <button id="dir" type="button"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path class="ar" d="M3 2h2v12H3zM2 11h4v1H2zM1 10h2v1H1zM5 10h2v1H5z"/><path class="ln" d="M8 3h7v2H8zM8 7h5v2H8zM8 11h3v2H8z"/></svg></button>
 </header>
 <!-- 업데이트 날짜, 버전 기록, 순서는 versions.js 에서 가져옵니다 -->
@@ -152,20 +162,31 @@ pages.forEach(s=>{
 
 // 정렬 : 고른 기준과 방향은 이 브라우저에 기억해요
 const by=document.getElementById('by'),dir=document.getElementById('dir');
-let asc=false;
-try{const m=JSON.parse(localStorage.getItem('sort'));if(m){by.value=m.by==='deploy'?'deploy':'update';asc=!!m.asc;}}catch{}
+const list=document.getElementById('list'),picks=[...list.children];
+let asc=false,mode='update';
+try{const m=JSON.parse(localStorage.getItem('sort'));if(m){mode=m.by==='deploy'?'deploy':'update';asc=!!m.asc;}}catch{}
 function sort(){
-  const deploy=by.value==='deploy',at=deploy?first:last;
+  const deploy=mode==='deploy',at=deploy?first:last;
   [...pages].sort((a,b)=>(asc?1:-1)*at(a).localeCompare(at(b))).forEach(s=>{
     foot.before(s);
     const t=s.querySelector('summary');if(t)t.textContent=(deploy?'배포 ':'업데이트 ')+day(at(s));
   });
+  by.textContent=deploy?'배포순':'업데이트순';by.setAttribute('aria-label','정렬 기준: '+by.textContent);picks.forEach(b=>b.setAttribute('aria-checked',b.dataset.by===mode));
   dir.className=asc?'asc':'';dir.title=asc?'오름차순':'내림차순';
   dir.setAttribute('aria-label',(asc?'오름차순 (오래된 것부터)':'내림차순 (최신부터)')+', 누르면 바뀌어요');
   dispatchEvent(new Event('resize'));
 }
-const change=()=>{sort();try{localStorage.setItem('sort',JSON.stringify({by:by.value,asc}));}catch{}};
-by.onchange=change;dir.onclick=()=>{asc=!asc;change();};
+const change=()=>{sort();try{localStorage.setItem('sort',JSON.stringify({by:mode,asc}));}catch{}};
+// 드롭다운 : 버튼 바로 아래에 펼쳐져요
+const unfold=on=>{list.hidden=!on;by.setAttribute('aria-expanded',on);};
+by.onclick=()=>unfold(list.hidden);
+by.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();unfold(true);picks.find(b=>b.dataset.by===mode).focus();}};
+picks.forEach(b=>b.onclick=()=>{mode=b.dataset.by;unfold(false);by.focus({preventScroll:true});change();});
+list.onkeydown=e=>{const i=picks.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();picks[(i+1)%picks.length].focus();}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){unfold(false);by.focus();}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.drop'))unfold(false);});
+by.parentElement.addEventListener('focusout',e=>{if(e.relatedTarget&&!by.parentElement.contains(e.relatedTarget))unfold(false);});
+dir.onclick=()=>{asc=!asc;change();};
 sort();
 </script>
 </body>
