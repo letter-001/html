@@ -43,6 +43,14 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
 .neon .links a{color:#7fd7ff;border:1px solid #3fc1ff}
 .neon .links a.go{color:#04111c;background:#7fd7ff}
 .neon .links a:not(.go):hover{background:rgba(63,193,255,.16)}
+header{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding:8px clamp(18px,4vw,56px);background:#0b1622}
+#by,#dir{height:44px;margin:0;color:#cfeeff;background-color:#16283a;border:1px solid #3b5a75;border-radius:0;font:16px Galmuri11,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+#by{-webkit-appearance:none;appearance:none;padding:0 38px 0 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23cfeeff' stroke-width='2'%3E%3Cpath d='M1 .5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:11px}
+#by option{color:#cfeeff;background:#16283a}
+#dir{width:46px;padding:0;display:grid;place-items:center}
+#by:focus-visible,#dir:focus-visible{outline:2px solid #cfeeff;outline-offset:2px}
+#dir .ar,#dir .ln{transform-box:view-box;transform-origin:50% 50%}
+#dir.asc .ar,#dir.asc .ln{transform:scaleY(-1)}
 footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color:#cfeeff;background:#0b1622}
 .desk{color:#4a2f22;background:#fff6da}
 .desk h2{color:#a15c10}
@@ -65,6 +73,10 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
 </head>
 <body>
 <h1>홈페이지 틀 미리보기</h1>
+<header>
+  <select id="by" aria-label="정렬 기준"><option value="update">업데이트순</option><option value="deploy">배포순</option></select>
+  <button id="dir" type="button"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path class="ar" d="M3 2h2v12H3zM2 11h4v1H2zM1 10h2v1H1zM5 10h2v1H5z"/><path class="ln" d="M8 3h7v2H8zM8 7h5v2H8zM8 11h3v2H8z"/></svg></button>
+</header>
 <!-- 업데이트 날짜, 버전 기록, 순서는 versions.js 에서 가져옵니다 -->
 <section class="retro" id="retro-98">
   <div>
@@ -122,21 +134,39 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   <div class="links"><a class="go" href="neon-console/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/neon-console">코드 보기</a></div>
 </section>
 <footer>개발 과정에서 Claude AI를 사용하였습니다.</footer>
-<script src="versions.js?v=9"></script>
+<script src="versions.js?v=10"></script>
 <script>
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
-const foot=document.querySelector('footer'),last=s=>VERSIONS[s.id]?.[0]?.[1]||'';
-[...document.querySelectorAll('section')].sort((a,b)=>last(b).localeCompare(last(a))).forEach(s=>{
-  foot.before(s);
+const foot=document.querySelector('footer'),last=s=>VERSIONS[s.id]?.[0]?.[1]||'',first=s=>VERSIONS[s.id]?.at(-1)?.[1]||'',day=t=>t.slice(0,10);
+const pages=[...document.querySelectorAll('section')];
+pages.forEach(s=>{
   if(!last(s))return;
-  const box=el('details','',el('summary','','업데이트 '+last(s)),
-    el('ul','ver',...VERSIONS[s.id].map(([v,d,list])=>el('li','',el('b','','v'+v),d,el('ul','',...list.map(t=>el('li','',t)))))));
+  const box=el('details','',el('summary','','업데이트 '+day(last(s))),
+    el('ul','ver',...VERSIONS[s.id].map(([v,d,list])=>el('li','',el('b','','v'+v),day(d),el('ul','',...list.map(t=>el('li','',t)))))));
   // 최신 버전만 보이고, 이전 버전은 제목만 살짝 보여서 스크롤로 이어 봐요
   const ver=box.lastChild,fit=()=>{const [a,b]=ver.children;if(!box.open||!b)return;ver.style.maxHeight=b.offsetTop-a.offsetTop+42+'px';};
   if(ver.children.length>1){ver.tabIndex=0;ver.setAttribute('aria-label','버전 기록');}
   box.ontoggle=()=>{ver.scrollTop=0;fit();};addEventListener('resize',fit);
   s.firstElementChild.append(box);
 });
+
+// 정렬 : 고른 기준과 방향은 이 브라우저에 기억해요
+const by=document.getElementById('by'),dir=document.getElementById('dir');
+let asc=false;
+try{const m=JSON.parse(localStorage.getItem('sort'));if(m){by.value=m.by==='deploy'?'deploy':'update';asc=!!m.asc;}}catch{}
+function sort(){
+  const deploy=by.value==='deploy',at=deploy?first:last;
+  [...pages].sort((a,b)=>(asc?1:-1)*at(a).localeCompare(at(b))).forEach(s=>{
+    foot.before(s);
+    const t=s.querySelector('summary');if(t)t.textContent=(deploy?'배포 ':'업데이트 ')+day(at(s));
+  });
+  dir.className=asc?'asc':'';dir.title=asc?'오름차순':'내림차순';
+  dir.setAttribute('aria-label',(asc?'오름차순 (오래된 것부터)':'내림차순 (최신부터)')+', 누르면 바뀌어요');
+  dispatchEvent(new Event('resize'));
+}
+const change=()=>{sort();try{localStorage.setItem('sort',JSON.stringify({by:by.value,asc}));}catch{}};
+by.onchange=change;dir.onclick=()=>{asc=!asc;change();};
+sort();
 </script>
 </body>
 </html>
