@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;word-break:keep-all}
+body{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;word-break:keep-all}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 section{padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
 h2{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.25}
@@ -34,7 +34,12 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .neon .links a.go{color:#04111c;background:#7fd7ff}
 .neon .links a:not(.go):hover{background:rgba(63,193,255,.16)}
 footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color:#cfeeff;background:#0b1622}
-@media (max-width:820px){body{grid-template-columns:1fr;grid-template-rows:none}}
+.desk{color:#4a2f22;background:#fff6da}
+.desk h2{color:#a15c10}
+.desk .shots img{border:2px solid #4a2f22;box-shadow:3px 3px 0 #ffd368}
+.desk .links a{color:#4a2f22;background:#fff;border:2px solid #4a2f22}
+.desk .links a.go{background:#ffd368}
+@media (max-width:1080px){body{grid-template-columns:1fr;grid-template-rows:none}}
 </style>
 </head>
 <body>
@@ -60,6 +65,17 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
     <img class="phone" src="preview/neon-console-m.webp" width="390" height="780" alt="Neon Console 폰 화면">
   </a>
   <div class="links"><a class="go" href="neon-console/">열어보기</a><a href="https://github.com/letter-001/html/tree/main/neon-console">코드 보기</a></div>
+</section>
+<section class="desk">
+  <div>
+    <h2>Desktop Profile</h2>
+    <p>옛날 윈도우 바탕화면 같은 자기소개 페이지. 프로필, 링크, 갤러리, 취향 목록이 들어 있어요.</p>
+  </div>
+  <a class="shots" href="desktop-profile/" aria-label="Desktop Profile 열어보기">
+    <img src="preview/desktop-profile.webp" width="1280" height="800" alt="Desktop Profile PC 화면">
+    <img class="phone" src="preview/desktop-profile-m.webp" width="390" height="780" alt="Desktop Profile 폰 화면">
+  </a>
+  <div class="links"><a class="go" href="desktop-profile/">열어보기</a><a href="https://github.com/letter-001/html/tree/main/desktop-profile">코드 보기</a></div>
 </section>
 <footer>Claude AI를 이용해서 만들었습니다.</footer>
 </body>
