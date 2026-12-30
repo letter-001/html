@@ -18,7 +18,8 @@ summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:po
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:7px;height:7px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
 [open] summary::after{transform:rotate(135deg) translate(-2px,2px)}
-.ver{margin:0;padding:0 0 4px;list-style:none;max-width:34em}
+.ver{position:relative;margin:0;padding:0 12px 4px 0;list-style:none;max-width:34em;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:currentColor transparent}
+.ver:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .ver>li{padding:10px 0;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent)}
 .ver b{margin-right:10px;font-size:15px}
 .ver ul{margin:4px 0 0;padding-left:18px}
@@ -128,8 +129,13 @@ const foot=document.querySelector('footer'),last=s=>VERSIONS[s.id]?.[0]?.[1]||''
 [...document.querySelectorAll('section')].sort((a,b)=>last(b).localeCompare(last(a))).forEach(s=>{
   foot.before(s);
   if(!last(s))return;
-  s.firstElementChild.append(el('details','',el('summary','','업데이트 '+last(s)),
-    el('ul','ver',...VERSIONS[s.id].map(([v,d,list])=>el('li','',el('b','','v'+v),d,el('ul','',...list.map(t=>el('li','',t))))))));
+  const box=el('details','',el('summary','','업데이트 '+last(s)),
+    el('ul','ver',...VERSIONS[s.id].map(([v,d,list])=>el('li','',el('b','','v'+v),d,el('ul','',...list.map(t=>el('li','',t)))))));
+  // 최신 버전만 보이고, 이전 버전은 제목만 살짝 보여서 스크롤로 이어 봐요
+  const ver=box.lastChild,fit=()=>{const [a,b]=ver.children;if(!box.open||!b)return;ver.style.maxHeight=b.offsetTop-a.offsetTop+42+'px';};
+  if(ver.children.length>1){ver.tabIndex=0;ver.setAttribute('aria-label','버전 기록');}
+  box.ontoggle=()=>{ver.scrollTop=0;fit();};addEventListener('resize',fit);
+  s.firstElementChild.append(box);
 });
 </script>
 </body>
