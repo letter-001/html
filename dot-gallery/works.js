@@ -14,8 +14,4 @@ const WORKS = [
     file: ['dots/coffee.js'], alt: '김이 나는 커피잔' },
   { id: 'cake', title: '케이크', tag: '디저트', w: 120, h: 100,
     file: ['dots/cake.js'], alt: '촛불이 흔들리는 딸기 케이크' },
-
-  // ----- 전체에는 안 보이고, 따로 있는 버튼을 눌러야 보이는 도트 (apart: true) -----
-  { id: 'cursor', title: '커서', tag: '커서', apart: true, w: 48, h: 48,
-    file: ['dots/cursor.js'], alt: '하트가 달린 마우스 커서' },
 ];
