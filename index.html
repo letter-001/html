@@ -82,7 +82,7 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
 <h1>홈페이지 틀 미리보기</h1>
 <header>
   <div class="drop">
-    <button id="by" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="list">업데이트순</button>
+    <button id="by" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="list">배포순</button>
     <div id="list" role="menu" aria-label="정렬 기준" hidden><button type="button" role="menuitemradio" data-by="update">업데이트순</button><button type="button" role="menuitemradio" data-by="deploy">배포순</button></div>
   </div>
   <button id="dir" type="button"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path class="ar" d="M3 2h2v12H3zM2 11h4v1H2zM1 10h2v1H1zM5 10h2v1H5z"/><path class="ln" d="M8 3h7v2H8zM8 7h5v2H8zM8 11h3v2H8z"/></svg></button>
@@ -163,8 +163,8 @@ pages.forEach(s=>{
 // 정렬 : 고른 기준과 방향은 이 브라우저에 기억해요
 const by=document.getElementById('by'),dir=document.getElementById('dir');
 const list=document.getElementById('list'),picks=[...list.children];
-let asc=false,mode='update';
-try{const m=JSON.parse(localStorage.getItem('sort'));if(m){mode=m.by==='deploy'?'deploy':'update';asc=!!m.asc;}}catch{}
+let asc=false,mode='deploy';   // 기본값 : 배포순, 최신부터
+try{const m=JSON.parse(localStorage.getItem('sort2'));if(m){mode=m.by==='update'?'update':'deploy';asc=!!m.asc;}}catch{}
 function sort(){
   const deploy=mode==='deploy',at=deploy?first:last;
   [...pages].sort((a,b)=>(asc?1:-1)*at(a).localeCompare(at(b))).forEach(s=>{
@@ -176,7 +176,7 @@ function sort(){
   dir.setAttribute('aria-label',(asc?'오름차순 (오래된 것부터)':'내림차순 (최신부터)')+', 누르면 바뀌어요');
   dispatchEvent(new Event('resize'));
 }
-const change=()=>{sort();try{localStorage.setItem('sort',JSON.stringify({by:mode,asc}));}catch{}};
+const change=()=>{sort();try{localStorage.setItem('sort2',JSON.stringify({by:mode,asc}));}catch{}};
 // 드롭다운 : 버튼 바로 아래에 펼쳐져요
 const unfold=on=>{list.hidden=!on;by.setAttribute('aria-expanded',on);};
 by.onclick=()=>unfold(list.hidden);
