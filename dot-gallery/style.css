@@ -1,0 +1,90 @@
+/* 도트 갤러리 : 그림만 보이는 단순한 화면 */
+:root{--ink:#4a3a40;--soft:#8a6f78;--line:#f0dfe4;--pink:#d9638c}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* 글자 선택 막기 */
+body{margin:0;color-scheme:light;background:#fffbfa;color:var(--ink);font:16px/1.6 Galmuri11,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-size:16px;font-weight:700}
+canvas{display:block;image-rendering:pixelated}
+
+/* 글자만 있는 링크와 버튼 */
+a,button{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:none;color:var(--soft);font:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--ink)}
+[aria-current],[aria-pressed=true]{color:var(--pink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+/* 맨 위 메뉴 */
+.top{display:flex;flex-wrap:wrap;align-items:center;white-space:nowrap;max-width:1100px;margin:auto;padding:12px 10px}
+#play{margin-left:auto}
+
+/* 홈 */
+.home{display:grid;place-items:center;min-height:calc(100dvh - 68px);padding:0 16px 40px}
+
+
+/* 갤러리 */
+.list{max-width:1100px;margin:auto;padding:0 10px 56px}
+#tags{display:flex;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px 24px;list-style:none;margin:12px 0 0;padding:0 10px}
+#grid button{display:block;width:100%;padding:0;color:var(--ink);text-align:center}
+#grid canvas{width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:auto} /* 줄여 보일 때는 부드럽게 */
+#grid .small canvas{image-rendering:pixelated;padding:12%}
+#tags .split{margin-left:18px}
+#grid span{display:block;margin-top:8px}
+#grid button:hover span{color:var(--pink)}
+[hidden]{display:none!important}
+@media(max-width:640px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:0 6px}#grid span{font-size:14px}}
+
+/* 크게 보기 */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fffbfa;color:inherit}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto auto}
+.vtop{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 12px 20px}
+#view{display:grid;place-items:center}
+.foot{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 10px calc(16px + env(safe-area-inset-bottom))}
+#vcount{min-width:64px;text-align:center}
+.tool{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}
+@media(max-width:700px){#views{flex-basis:100%;text-align:center}}
+#copy{border:2px solid var(--pink);color:var(--pink);min-width:112px;justify-content:center}
+#copy:hover{background:var(--pink);color:#fff}
+.clear canvas{background:conic-gradient(#f3e4e9 25%,#fff 0 50%,#f3e4e9 0 75%,#fff 0) 0 0/20px 20px} /* 투명한 곳 표시 */
+textarea{-webkit-user-select:text;user-select:text}
+html:has(dialog[open]){overflow:hidden} /* 크게 볼 때 뒤쪽 스크롤 막기 */
+
+/* 티켓 */
+.white{background:#fff}
+#tickets{max-width:1560px;margin:auto;padding:8px 16px 56px;list-style:none}
+#tickets li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-bottom:14px}
+#tickets div{text-align:right}
+#tickets canvas{width:100%;height:auto;aspect-ratio:3/1;image-rendering:auto} /* 화면보다 크게 찍은 뒤 줄여서 선명하게 */
+#tickets button{font-size:14px;min-width:88px;justify-content:flex-end}
+@media(max-width:860px){#tickets li{grid-template-columns:minmax(0,1fr);margin-bottom:28px}}
+
+/* 미리보기 */
+.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;max-width:1100px;margin:auto;padding:0 20px 40px}
+.row{display:flex;flex-wrap:wrap;align-items:center;min-height:48px}
+.gap{flex:1}
+#code,#out{display:block;width:100%;height:calc(100dvh - 190px);min-height:320px;border:2px solid var(--line);background:#fff}
+#code{padding:12px;color:var(--ink);font:16px/1.5 ui-monospace,Consolas,monospace;resize:none;overflow:auto}
+#code:focus{outline:0;border-color:var(--pink)}
+#out iframe{display:block;width:100%;height:100%;border:0}
+#msg{margin:10px 0 0;min-height:26px;color:var(--pink);overflow-wrap:anywhere}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr);padding:0 14px 40px}#code{height:180px;min-height:0}#out{height:58dvh}}
+
+/* 편집 */
+.edit{max-width:1280px;margin:auto;padding:0 16px 48px}
+.edit select{min-height:44px;padding:0 10px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;max-width:100%}
+.edit button:disabled{opacity:.35;cursor:default}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:8px}
+#pad{height:calc(100dvh - 190px);min-height:300px;overflow:auto;border:2px solid var(--line);background:#efe7ea;overscroll-behavior:contain}
+#sheet{position:relative;margin:auto;background:conic-gradient(#f3e4e9 25%,#fff 0 50%,#f3e4e9 0 75%,#fff 0) 0 0/16px 16px}
+#cv{width:100%;height:100%}
+#grid-lines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#4a3a4022 1px,transparent 1px),linear-gradient(90deg,#4a3a4022 1px,transparent 1px)}
+#zoom{min-width:44px;text-align:center}
+.check{gap:8px;min-height:40px;padding:0 10px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--pink)}
+#count{min-width:64px;text-align:center}
+#color{width:52px;height:44px;padding:2px;border:2px solid var(--line);background:#fff;cursor:pointer}
+#hex{margin-left:10px}
+#colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;max-height:176px;overflow:auto;margin:8px 0;padding:3px}
+#colors button{min-height:30px;padding:0;border:1px solid #4a3a4033}
+#colors [aria-pressed=true]{outline:3px solid var(--pink);outline-offset:0}
+.main{border:2px solid var(--pink);color:var(--pink);min-width:112px;justify-content:center}
+.edit #paste{display:block;width:100%;height:120px;padding:10px;border:2px solid var(--line);font:16px/1.5 ui-monospace,Consolas,monospace}
+@media(max-width:860px){.edit{padding:0 12px 40px}.desk{grid-template-columns:minmax(0,1fr);gap:4px}#pad{height:46dvh;min-height:260px}}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미리보기 · 도트 갤러리</title>
+<!-- 갈무리 픽셀 폰트 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav class="top"><a href="./">홈</a><a href="gallery.html">갤러리</a><a href="tickets.html">티켓</a><a href="preview.html" aria-current="page">미리보기</a><a href="edit.html">편집</a></nav>
+
+<main class="try">
+  <section>
+    <div class="row"><label for="code">코드</label><span class="gap"></span><button id="paste">붙여넣기</button><button id="run">실행</button><button id="clear">지우기</button></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="여기에 HTML 코드를 붙여 넣으세요"></textarea>
+  </section>
+  <section>
+    <div class="row"><span>배경</span><span id="bgs"></span></div>
+    <div id="out"></div>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id), code = $('code');
+// 미리보기 배경 : 이름과 CSS 값. 줄을 더하면 고를 수 있는 배경이 늘어나요
+const BACKS = {
+  흰색: '#fff',
+  분홍: '#ffd9e6',
+  어둡게: '#2b2430',
+  투명칸: 'conic-gradient(#f3e4e9 25%,#fff 0 50%,#f3e4e9 0 75%,#fff 0) 0 0/20px 20px',
+};
+let back = '흰색', frame = null, timer = 0;
+
+function run() {
+  clearTimeout(timer);
+  $('msg').textContent = '';
+  $('out').textContent = '';
+  frame = null;
+  if (!code.value.trim()) return;
+  // 붙여 넣은 코드는 이 사이트와 분리된 창 안에서만 실행돼요
+  frame = document.createElement('iframe');
+  frame.title = '코드 미리보기';
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{background:${BACKS[back]}}body{margin:8px}</style>
+<script>addEventListener('error',e=>parent.postMessage({previewError:e.message||'파일을 불러오지 못했어요'},'*'),true)<\/script></head><body>${code.value}</body></html>`;
+  $('out').append(frame);
+}
+addEventListener('message', e => {
+  if (frame && e.source === frame.contentWindow && e.data?.previewError)
+    $('msg').textContent = '코드에 문제가 있어요: ' + String(e.data.previewError).slice(0, 200);
+});
+
+for (const name in BACKS) {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { back = name; mark(); run(); };
+  $('bgs').append(b);
+}
+const mark = () => { for (const b of $('bgs').children) b.setAttribute('aria-pressed', b.textContent === back); };
+mark();
+
+// 긴 코드도 빨리 들어가게 직접 넣어요
+code.addEventListener('paste', e => {
+  e.preventDefault();
+  code.setRangeText(e.clipboardData.getData('text'), code.selectionStart, code.selectionEnd, 'end');
+  run();
+});
+code.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 600); };
+$('run').onclick = run;
+$('clear').onclick = () => { code.value = ''; run(); code.focus(); };
+$('paste').onclick = async () => {
+  try {
+    code.value = await navigator.clipboard.readText();
+    run();
+  } catch {
+    code.focus();
+    $('msg').textContent = '브라우저가 자동 붙여넣기를 막았어요. 코드 칸을 길게 눌러 붙여 넣어 주세요.';
+  }
+};
+}
+</script>
+</body></html>

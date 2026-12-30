@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티켓 · 도트 갤러리</title>
+<!-- 갈무리 픽셀 폰트 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head><body class="white">
+<nav class="top"><a href="./">홈</a><a href="gallery.html">갤러리</a><a href="tickets.html" aria-current="page">티켓</a><a href="preview.html">미리보기</a><a href="edit.html">편집</a><button id="play">정지</button></nav>
+
+<!-- 목록은 tickets.js 에서 고쳐요 -->
+<main><ul id="tickets"></ul></main>
+
+<script src="tickets.js"></script>
+<script src="draw.js"></script>
+<script src="save.js"></script>
+<script>
+{
+// 반사광 빠르기 : STEP 은 한 번에 움직이는 칸 수, EVERY 는 움직이는 간격(1000분의 1초)
+const STEP = 4, EVERY = 50;
+const list = document.getElementById('tickets'), shown = [];
+const W = 375, H = 125, mask = frameMask(TICKET_FRAME, W);
+const seen = new IntersectionObserver(es => { for (const e of es) e.target.seen = e.isIntersecting; }, { rootMargin: '80px' });
+
+function block(t, view, label) {
+  const div = document.createElement('div'), c = document.createElement('canvas'), b = document.createElement('button');
+  c.width = W; c.height = H; c.setAttribute('role', 'img'); c.setAttribute('aria-label', t.alt + (view === 'shine' ? ', 반사광이 움직이는 티켓' : ''));
+  b.textContent = label; b.setAttribute('aria-label', `${t.title} ${label}`); b.disabled = true;
+  b.onclick = () => copyCode({ ...t, file: [] }, view, s => { b.textContent = s; if (s !== '만드는 중') setTimeout(() => { b.textContent = label; }, 2000); });
+  const save = document.createElement('button'), name = view === 'shine' ? 'GIF로 저장' : '이미지로 저장';
+  save.setAttribute('aria-label', `${t.title} ${name}`); save.disabled = true;
+  div.append(c, save, b); seen.observe(c);
+  return { div, c, b, save, name };
+}
+for (const t of TICKETS) {
+  const li = document.createElement('li'), still = block(t, 'all', '코드 복사'), move = block(t, 'shine', '움직이는 코드 복사');
+  li.append(still.div, move.div); list.append(li);
+  shown.push({ t, still, move });
+}
+
+// 저장 크기 : 원래 도트의 몇 배로 키워 저장할지
+const PNG_SCALE = 4, GIF_SCALE = 2;
+function readySave(o) {
+  const n = o.t.title.replaceAll(' ', '_');
+  saveButton(o.still.save, o.still.name, () => ({ key: 'png', name: n + '.png', make: () => makePng(o.px.flatMap(p => [p[0], p[1], p[2], p[3] ?? 255]), W, H, PNG_SCALE) }));
+  saveButton(o.move.save, o.move.name, () => ({ key: 'gif', name: n + '.gif', make: say => {
+    const px = new Uint8ClampedArray(W * H * 4);
+    return makeGif({ w: W, h: H, delay: EVERY, count: LIGHT_LOOP / STEP, scale: GIF_SCALE, say, frame: i => {
+      for (let k = 0; k < W * H; k++) {
+        const t = mask[k] ? 1 : lightAt(k % W - i * STEP, k / W | 0);
+        for (let j = 0; j < 3; j++) px[k * 4 + j] = 255 - o.ink[k * 3 + j] * t;
+        px[k * 4 + 3] = o.px[k][3] ?? 255;
+      }
+      return px;
+    } });
+  } }));
+  o.still.save.disabled = o.move.save.disabled = false;
+}
+
+// 도트 한 칸을 화면 픽셀보다 크게 찍고 폭에 맞춰 줄여요
+const small = document.createElement('canvas'); small.width = W; small.height = H;
+const s2 = small.getContext('2d'), img = s2.createImageData(W, H);
+function put(c) {
+  const k = Math.max(1, Math.ceil(c.clientWidth * (devicePixelRatio || 1) / W - 0.01));
+  if (c.width !== W * k) { c.width = W * k; c.height = H * k; }
+  s2.putImageData(img, 0, 0);
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.clearRect(0, 0, c.width, c.height); x.drawImage(small, 0, 0, c.width, c.height);
+}
+function paintStill(o) {
+  if (!o.px) return;
+  o.px.forEach((p, i) => { img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = p[3] ?? 255; });
+  put(o.still.c);
+}
+const light = new Float32Array(W * H);
+let shift = 0;
+function setLight() { for (let i = 0; i < light.length; i++) light[i] = mask[i] ? 1 : lightAt(i % W - shift, i / W | 0); }
+function paintMove(o) {
+  if (!o.px) return;
+  for (let i = 0; i < light.length; i++) {
+    const t = light[i], k = i * 4, j = i * 3;
+    img.data[k] = 255 - o.ink[j] * t; img.data[k + 1] = 255 - o.ink[j + 1] * t; img.data[k + 2] = 255 - o.ink[j + 2] * t; img.data[k + 3] = o.px[i][3] ?? 255;
+  }
+  put(o.move.c);
+}
+setLight();
+for (const o of shown) (async () => {
+  try {
+    const art = await loadTicket(o.t);
+    o.px = Array.from(art.frames[0], v => art.colors[v]); o.ink = removeLight(o.px, mask, W);
+    paintStill(o); paintMove(o); o.still.b.disabled = o.move.b.disabled = false; readySave(o);
+  } catch {
+    if (document.getElementById('fail')) return;
+    const p = document.createElement('p'); p.id = 'fail'; p.textContent = '티켓을 다 불러오지 못했어요. 새로고침해 주세요.'; list.before(p);
+  }
+})();
+let last = 0;
+requestAnimationFrame(function tick(now) {
+  if (clock.on && now - last >= EVERY) {
+    last = now; shift = (shift + STEP) % LIGHT_LOOP; setLight();
+    for (const o of shown) if (o.move.c.seen) paintMove(o);
+  }
+  requestAnimationFrame(tick);
+});
+addEventListener('resize', () => shown.forEach(o => { paintStill(o); paintMove(o); }));
+}
+</script>
+</body></html>

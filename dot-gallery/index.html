@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도트 갤러리</title>
+<!-- 갈무리 픽셀 폰트 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav class="top"><a href="./" aria-current="page">홈</a><a href="gallery.html">갤러리</a><a href="tickets.html">티켓</a><a href="preview.html">미리보기</a><a href="edit.html">편집</a><button id="play">정지</button></nav>
+
+<main class="home" id="stage"><canvas id="hero" width="120" height="100"></canvas></main>
+
+<script src="works.js"></script>
+<script src="draw.js"></script>
+<script>
+{
+// 홈에 크게 보이는 도트 : works.js 의 첫 번째 그림
+const c = document.getElementById('hero'), stage = document.getElementById('stage');
+const size = () => fit(c, stage.clientWidth - 32, Math.max(innerHeight - 130, 306));
+new Player(c).show(WORKS[0]).catch(() => { stage.textContent = '그림을 불러오지 못했어요. 새로고침해 주세요.'; });
+size();
+addEventListener('resize', size);
+}
+</script>
+</body></html>
