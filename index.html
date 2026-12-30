@@ -6,7 +6,7 @@
 <title>홈페이지 틀 미리보기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:repeat(2,1fr);word-break:keep-all}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -14,7 +14,7 @@ section{padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-dire
 h2{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.25}
 p{margin:6px 0 0;font-size:15px;max-width:34em}
 details{margin-top:2px;font-size:13px}
-summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:7px;height:7px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
 [open] summary::after{transform:rotate(135deg) translate(-2px,2px)}
@@ -66,6 +66,17 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
 <body>
 <h1>홈페이지 틀 미리보기</h1>
 <!-- 업데이트 날짜, 버전 기록, 순서는 versions.js 에서 가져옵니다 -->
+<section class="mac" id="mac-desktop">
+  <div>
+    <h2>Mac Desktop</h2>
+    <p>맥 바탕화면 형식의 자기소개 페이지입니다. 독, 통합 검색, 제어 센터, 다크 모드, 방명록을 제공합니다.</p>
+  </div>
+  <a class="shots" href="mac-desktop/" aria-label="Mac Desktop 사이트 보기">
+    <img src="preview/mac-desktop.webp?v=2" width="1280" height="800" alt="Mac Desktop PC 화면">
+    <img class="phone" src="preview/mac-desktop-m.webp?v=2" width="390" height="780" alt="Mac Desktop 폰 화면">
+  </a>
+  <div class="links"><a class="go" href="mac-desktop/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/mac-desktop">코드 보기</a></div>
+</section>
 <section class="dots" id="dot-gallery">
   <div>
     <h2>Dot Ticket</h2>
@@ -76,17 +87,6 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
     <img class="phone" src="preview/dot-gallery-m.webp?v=2" width="390" height="780" alt="Dot Ticket 폰 화면">
   </a>
   <div class="links"><a class="go" href="dot-gallery/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/dot-gallery">코드 보기</a></div>
-</section>
-<section class="mac" id="mac-desktop">
-  <div>
-    <h2>Mac Desktop</h2>
-    <p>맥 바탕화면 형식의 자기소개 페이지입니다. 독, 통합 검색, 제어 센터, 다크 모드, 방명록을 제공합니다.</p>
-  </div>
-  <a class="shots" href="mac-desktop/" aria-label="Mac Desktop 사이트 보기">
-    <img src="preview/mac-desktop.webp" width="1280" height="800" alt="Mac Desktop PC 화면">
-    <img class="phone" src="preview/mac-desktop-m.webp" width="390" height="780" alt="Mac Desktop 폰 화면">
-  </a>
-  <div class="links"><a class="go" href="mac-desktop/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/mac-desktop">코드 보기</a></div>
 </section>
 <section class="desk" id="desktop-profile">
   <div>
@@ -122,7 +122,7 @@ footer{grid-column:1/-1;padding:14px 18px;text-align:center;font-size:13px;color
   <div class="links"><a class="go" href="neon-console/">사이트 보기</a><a href="https://github.com/letter-001/html/tree/main/neon-console">코드 보기</a></div>
 </section>
 <footer>개발 과정에서 Claude AI를 사용하였습니다.</footer>
-<script src="versions.js?v=7"></script>
+<script src="versions.js?v=8"></script>
 <script>
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
 const foot=document.querySelector('footer'),last=s=>VERSIONS[s.id]?.[0]?.[1]||'';
