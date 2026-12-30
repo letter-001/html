@@ -8,7 +8,7 @@ const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createEl
 const KEEP = 'dot-tickets', EVERY = 50, STEP = 4;
 const clock = { on: !matchMedia('(prefers-reduced-motion:reduce)').matches, shift: 0 };
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('.'); };
-const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], side: '', ink: '', dot: '', pattern: 'none', title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE', name: '', date: today(), stickers: [] });
+const fresh = () => ({ id: '', kind: 'face', size: FINE, photo: '', px: .5, py: .5, zoom: 1, hair: 0, scarf: 0, eyes: 0, back: BACK[2], color: COLORS[0], side: '', ink: '', dot: '', pattern: 'none', title: 'TICKET', no: '01', nameLabel: 'NAME', dateLabel: 'DATE', name: '', date: today(), stickers: [], bname: '', bsub: '', bend: 'PASS', burl: '', bimg: '', by: .35 });
 const full = t => ({ ...fresh(), ...t, stickers: (t.stickers ?? []).map(s => ({ ...s })) });
 const say = t => { $('msg').textContent = t; };
 const photoOf = async t => t.kind === 'photo' && t.photo ? loadPhoto(t.photo).catch(() => null) : null;
@@ -29,7 +29,7 @@ const colorOf = k => k in LISTS && typeof now[k] === 'number' ? LISTS[k][now[k]]
 function draw() {                                // 여러 번 불려도 한 화면에 한 번만 그려요
   if (waiting) return;
   waiting = true;
-  requestAnimationFrame(() => { waiting = false; render(now, img, FINE, base); show(); });
+  requestAnimationFrame(() => { waiting = false; render(now, img, FINE, base); show(); if (tab === '배너') for (const b of banners) b.base = drawBanner(now, img, b.size); showBanners(); });
 }
 function show() {
   shine(board, base, clock.shift);
@@ -52,12 +52,36 @@ function sync() {                                // 고른 것을 화면의 버�
   $('dots').value = 24 - now.size; $('ndots').textContent = Math.ceil(PW / now.size) + '칸';
   $('zoom').value = now.zoom; $('nzoom').textContent = Math.round(now.zoom * 100) + '%';
   for (const k in TEXTS) if ($('t-' + k).value !== now[k]) $('t-' + k).value = now[k];
+  for (const k of FIELDS) if ($('b-' + k).value !== now[k]) $('b-' + k).value = now[k];
+  $('by').value = now.by; for (const b of banners) b.code.textContent = bannerCode(now, b.size);
   $('drop').disabled = !now.stickers[picked];
   document.body.classList.toggle('drag', tab === '스티커' || (tab === '프로필' && now.kind === 'photo'));
   const c = $('kface').getContext('2d'); c.fillStyle = now.back; c.fillRect(0, 0, 89, 81); c.drawImage(dotFace(now), 0, 0);
   draw();
 }
 const set = o => { Object.assign(now, o); say(''); sync(); };
+
+// ---------- 배너 ----------
+const FIELDS = ['bname', 'bsub', 'bend', 'burl', 'bimg'];
+let beat = 0;
+const banners = Object.entries(BANNERS).map(([size, { w, h }]) => {
+  const c = canvas(w, h), png = el('button'), gif = el('button'), code = el('code'), o = { size, c, code, base: null };
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${w} x ${h} 배너`);
+  const file = `banner-${size}`, key = () => JSON.stringify({ ...now, photo: now.photo.length }), make = () => drawBanner(now, img, size);
+  saveButton(gif, 'GIF로 저장', () => ({ key: key(), name: file + '.gif', make: say => { const b = make(), t = canvas(w, h), x = t.getContext('2d', { willReadFrequently: true }); return makeGif({ w, h, delay: B_EVERY, count: bannerFrames(w), scale: 1, say, frame: i => { glint(t, b, i); return x.getImageData(0, 0, w, h).data; } }); } }));
+  saveButton(png, '이미지로 저장', () => ({ key: key(), name: file + '.png', make: () => makePng(make()) }));
+  $('banners').append(el('li', {}, el('h2', { textContent: `${w} x ${h}` }), el('div', {}, gif, png, el('button', { textContent: '코드 복사', async onclick() { flash(this, await copyText(() => bannerCode(now, size)).catch(() => false) ? '복사했어요' : '한 번 더 눌러 주세요'); } })), code));
+  $('shown').append(c);
+  return o;
+});
+function showBanners() { if (tab === '배너') for (const b of banners) if (b.base) glint(b.c, b.base, beat % bannerFrames(b.c.width)); }
+function sizeBanners() {                         // 도트가 뭉개지지 않게 화면 픽셀의 정수배로 키워 보여요
+  const r = devicePixelRatio || 1, room = $('shown').clientWidth;
+  if (room) for (const { c } of banners) c.style.width = Math.max(1, Math.min(3 * r, Math.floor(room * r / c.width))) * c.width / r + 'px';
+}
+addEventListener('resize', sizeBanners);
+for (const k of FIELDS) $('b-' + k).oninput = e => { set({ [k]: e.target.value }); loadBannerFonts(e.target.value).then(draw); };
+$('by').oninput = e => set({ by: +e.target.value });
 
 for (const s of all('section')) {
   const b = el('button', { textContent: s.dataset.tab, onclick() { tab = s.dataset.tab; closePicker(); tabs(); sync(); } });
@@ -66,6 +90,8 @@ for (const s of all('section')) {
 function tabs() {
   for (const s of all('section')) s.hidden = s.dataset.tab !== tab;
   for (const b of $('tabs').children) b.setAttribute('aria-selected', b.textContent === tab);
+  board.hidden = tab === '배너'; $('shown').hidden = tab !== '배너';
+  if (tab === '배너') { sizeBanners(); loadBannerFonts(FIELDS.map(k => now[k]).join('') + 'MY HOME').then(draw); }
 }
 function swatches(key, list) {
   list.forEach((o, i) => {
@@ -211,7 +237,7 @@ $('random').onclick = () => {
   set({ side: '', ink: '', dot: '', hair: num(HAIR), scarf: num(SCARF), eyes: num(EYES), back: any(BACK.slice(0, -1)), color: any(COLORS), pattern: any(Object.keys(PATTERNS)),
     stickers: [[112, 14], [276, 14], [254, 60], [102, 94], [334, 20]].filter(() => Math.random() < .55).map(([x, y]) => ({ t: any(kinds), x, y })) });
 };
-function begin(t) { closePicker(); now = t; picked = -1; tab = '프로필'; tabs(); say(''); sync(); }
+function begin(t, first = '프로필') { closePicker(); now = t; picked = -1; tab = first; tabs(); say(''); sync(); }
 $('reset').onclick = () => begin({ ...fresh(), id: now.id });
 $('save').onclick = () => {
   if (now.kind === 'photo' && !now.photo) { if (img?.url) now.photo = img.url; else return say('사진을 준비하는 중이에요. 잠시 뒤에 다시 눌러 주세요.'); }
@@ -236,6 +262,7 @@ function gallery() {
   items = tickets.map(raw => {
     const t = full(raw), o = { t, still: canvas(W, H), move: canvas(W, H) }, label = [t.title, t.name].filter(Boolean).join(' ') || '티켓';
     for (const c of [o.still, o.move]) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', label); }
+    const open = async first => { img = await photoOf(t); if (img) img.url = t.photo; photoIcon(); begin(full(t), first); location.hash = 'make'; loadFonts(Object.keys(TEXTS).map(k => t[k]).join('')).then(draw); };
     const big = async () => render(t, await photoOf(t));
     const png = el('button'), gif = el('button'), file = 'ticket_' + (t.no.replace(/[^0-9A-Za-z가-힣]+/g, '') || '1');
     saveButton(png, '이미지로 저장', () => ({ key: 'png', name: file + '.png', make: async () => makePng(shine(canvas(1, 1), await big(), 0)) }));
@@ -249,7 +276,8 @@ function gallery() {
         el('div', {}, o.still, el('div', {}, png, copy('코드 복사', b => stillCode(shine(canvas(1, 1), b, 0))))),
         el('div', {}, o.move, el('div', {}, gif, copy('움직이는 코드 복사', moveCode)))),
       el('div', { className: 'act' },
-        el('button', { className: 'edit', textContent: '수정', async onclick() { img = await photoOf(t); if (img) img.url = t.photo; photoIcon(); begin(full(t)); location.hash = 'make'; loadFonts(Object.keys(TEXTS).map(k => t[k]).join('')).then(draw); } }),
+        el('button', { className: 'edit', textContent: '수정', onclick: () => open() }),
+        el('button', { textContent: '배너 만들기', onclick: () => open('배너') }),
         el('button', { textContent: '삭제', onclick() {
           if (this.sure && Date.now() - this.sure < 3000) { store(tickets.filter(x => x.id !== t.id)); if (now.id === t.id) now.id = ''; gallery(); return; }
           this.sure = Date.now(); flash(this, '한 번 더 눌러 삭제');
@@ -267,17 +295,18 @@ function route() {
   const g = location.hash === '#gallery';
   $('make').hidden = g; $('gallery').hidden = !g;
   for (const a of all('.top a')) a.toggleAttribute('aria-current', (a.hash === '#gallery') === g);
-  if (g) gallery(); else { scrollTo(0, 0); sync(); }
+  if (g) gallery(); else { scrollTo(0, 0); sync(); sizeBanners(); }
 }
 addEventListener('hashchange', route);
 const label = () => { $('play').textContent = clock.on ? '정지' : '재생'; };
 $('play').onclick = () => { clock.on = !clock.on; label(); };
-let last = 0;
+let last = 0, lastBeat = 0;
 requestAnimationFrame(function tick(t) {
   if (clock.on && t - last >= EVERY) {
     last = t; clock.shift = (clock.shift + STEP) % LOOP;
     if (!$('make').hidden) show(); else for (const o of items) if (o.base) shine(o.move, o.base, clock.shift);
   }
+  if (clock.on && t - lastBeat >= B_EVERY) { lastBeat = t; beat++; if (!$('make').hidden) showBanners(); }
   requestAnimationFrame(tick);
 });
 label(); photoIcon(); tabs(); route();

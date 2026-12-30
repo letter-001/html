@@ -21,7 +21,7 @@ button:disabled{opacity:.4;cursor:default}
 #board{width:100%;aspect-ratio:3/1}
 .drag #board{touch-action:none;cursor:grab}
 .tabs{display:flex;border-bottom:2px solid var(--line)}
-.tabs button{flex:1;justify-content:center;margin-bottom:-2px;border-bottom:4px solid transparent}
+.tabs button{flex:1;padding:0 4px;justify-content:center;margin-bottom:-2px;border-bottom:4px solid transparent}
 .tabs [aria-selected=true]{color:var(--pink);border-color:var(--pink);font-weight:700}
 section{padding:16px 0 20px;min-height:250px}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:12px;margin-bottom:12px}
@@ -44,6 +44,16 @@ button.own{justify-content:center;background:conic-gradient(#ff7d7d,#ffe06a,#7fe
 .parts div{display:flex;align-items:center;gap:8px}
 .parts .auto{border:2px solid var(--line);background:#fff;font-size:14px}
 .parts .own[aria-pressed=true]{outline:3px solid var(--pink)}
+/* 배너 */
+#banners{list-style:none;margin:18px 0 0;padding:0}
+#banners li{padding-bottom:12px}
+#banners h2{margin:0 0 6px}
+#shown{display:grid;gap:10px;justify-items:center;padding:4px 6px}
+#shown canvas{image-rendering:pixelated}
+#banners li div{display:flex;flex-wrap:wrap;margin-left:-10px}
+#banners button{font-size:14px}
+#banners code{display:block;padding:10px;background:#fff;border:2px solid var(--line);font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.texts .wide{grid-column:1/-1}
 /* 네모 색 고르기 */
 #picker{scroll-margin:170px 0 84px;display:grid;gap:4px;max-width:400px;margin:12px 0 4px;padding:12px;border:2px solid var(--line);background:#fff}
 #area{position:relative;height:170px;margin:8px;touch-action:none;cursor:crosshair;background-image:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,transparent)}

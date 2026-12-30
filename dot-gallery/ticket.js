@@ -84,19 +84,13 @@ function dotFace(t) {
   x.putImageData(img, 0, 0);
   return c;
 }
-// size 는 도트 한 칸의 크기. 작을수록 도트가 많아져요
-function profile(t, img) {
-  const face = t.kind === 'face' && dotFace(t);
-  if (face && t.size === FINE) return face;
-  rx.clearRect(0, 0, PW, PH);
-  if (face) { rx.imageSmoothingEnabled = false; rx.drawImage(face, 0, 0, PW, PH); }
-  else if (img) { const a = photoArea(t, img); rx.imageSmoothingEnabled = true; rx.imageSmoothingQuality = 'high'; rx.drawImage(img, a.x, a.y, a.w, a.h); }
-  else return null;
-  const px = rx.getImageData(0, 0, PW, PH).data, n = t.size, cols = Math.ceil(PW / n), rows = Math.ceil(PH / n), cells = new Int32Array(cols * rows), count = new Map();
+// 그림(px)을 한 칸이 n 인 도트로. top 은 위에서 건너뛸 만큼
+function dotify(px, n, cols, rows, top = 0) {
+  const cells = new Int32Array(cols * rows), count = new Map();
   for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
-    const x1 = Math.min(PW, (cx + 1) * n), y1 = Math.min(PH, (cy + 1) * n);
+    const x0 = cx * n | 0, y0 = top + cy * n | 0, x1 = Math.min(PW, (cx + 1) * n | 0), y1 = Math.min(PH, top + (cy + 1) * n | 0);
     let lo = 999, hi = -1, all = 0, seen = 0;
-    for (let y = cy * n; y < y1; y++) for (let x = cx * n; x < x1; x++) {
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       const k = (y * PW + x) * 4; all++;
       if (px[k + 3] < 128) continue;
       const v = px[k] * .3 + px[k + 1] * .59 + px[k + 2] * .11; seen++;
@@ -106,7 +100,7 @@ function profile(t, img) {
     if (seen * 2 >= all) {
       // 밝은 쪽과 어두운 쪽을 섞지 않고 한쪽만 골라야 선이 또렷해요
       const mid = hi - lo > 36 ? (hi + lo) / 2 : 999, a = [0, 0, 0, 0], b = [0, 0, 0, 0];
-      for (let y = cy * n; y < y1; y++) for (let x = cx * n; x < x1; x++) {
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
         const k = (y * PW + x) * 4;
         if (px[k + 3] < 128) continue;
         const s = px[k] * .3 + px[k + 1] * .59 + px[k + 2] * .11 < mid ? a : b;
@@ -123,6 +117,16 @@ function profile(t, img) {
   cells.forEach((c, i) => { if (c < 0) return; const v = colors[index.get(c) - 1]; d.data.set([v >> 16, v >> 8 & 255, v & 255, 255], i * 4); });
   x.putImageData(d, 0, 0);
   return out;
+}
+// size 는 도트 한 칸의 크기. 작을수록 도트가 많아져요
+function profile(t, img) {
+  const face = t.kind === 'face' && dotFace(t);
+  if (face && t.size === FINE) return face;
+  rx.clearRect(0, 0, PW, PH);
+  if (face) { rx.imageSmoothingEnabled = false; rx.drawImage(face, 0, 0, PW, PH); }
+  else if (img) { const a = photoArea(t, img); rx.imageSmoothingEnabled = true; rx.imageSmoothingQuality = 'high'; rx.drawImage(img, a.x, a.y, a.w, a.h); }
+  else return null;
+  return dotify(rx.getImageData(0, 0, PW, PH).data, t.size, Math.ceil(PW / t.size), Math.ceil(PH / t.size));
 }
 
 // ---------- 글자와 스티커 ----------

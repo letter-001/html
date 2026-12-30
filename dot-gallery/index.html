@@ -4,12 +4,12 @@
 <title>도트 티켓 만들기</title>
 <!-- 갈무리 픽셀 폰트 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head><body>
 <nav class="top"><a href="#make">만들기</a><a href="#gallery">갤러리</a><button id="play">정지</button></nav>
 
 <main id="make">
-  <div class="stage"><canvas id="board" tabindex="0" role="img" aria-label="만드는 중인 티켓"></canvas></div>
+  <div class="stage"><canvas id="board" tabindex="0" role="img" aria-label="만드는 중인 티켓"></canvas><div id="shown" hidden></div></div>
   <div class="tabs" id="tabs" role="tablist"></div>
 
   <section data-tab="프로필">
@@ -54,6 +54,20 @@
     <div class="line"><button id="drop">고른 스티커 지우기</button><p>붙인 뒤 티켓 위에서 끌어 옮겨요</p></div>
   </section>
 
+  <section data-tab="배너">
+    <div class="texts">
+      <label>홈페이지 이름<input id="b-bname" maxlength="20" autocomplete="off" placeholder="MY HOME"></label>
+      <label>한마디 (200 x 40)<input id="b-bsub" maxlength="24" autocomplete="off"></label>
+      <label>끝쪽 글자 (200 x 40)<input id="b-bend" maxlength="6" autocomplete="off"></label>
+      <label>홈페이지 주소<input id="b-burl" type="url" autocomplete="off" placeholder="https://"></label>
+      <label class="wide">배너 파일을 올린 폴더 주소<input id="b-bimg" type="url" autocomplete="off" placeholder="https://내 홈페이지/img/"></label>
+    </div>
+    <div class="only photo"><label class="bar"><span>위치</span><input type="range" id="by" min="0" max="1" step="0.02"></label></div>
+    <div class="line"><p>색과 무늬, 프로필은 티켓 디자인을 따라가요</p></div>
+    <ul id="banners"></ul>
+    <div class="line"><p>GIF를 내 홈페이지에 올린 뒤 코드를 쓰면 돼요</p></div>
+  </section>
+
   <!-- 색 직접 고르기 : 누른 색 바로 아래로 옮겨 가며 써요 -->
   <div id="picker" hidden>
     <div id="area" tabindex="0" role="slider" aria-label="진하기와 밝기"><i id="dotmark"></i></div>
@@ -68,10 +82,11 @@
 <main id="gallery" hidden><ul id="list"></ul><p id="empty" hidden>아직 티켓이 없어요. <a href="#make">만들러 가기</a></p></main>
 
 <script src="data/frame.js?v=1"></script>
-<script src="data/face.js?v=1"></script>
+<script src="data/face.js?v=2"></script>
 <script src="data/options.js?v=1"></script>
 <script src="data/samples.js?v=1"></script>
 <script src="save.js?v=3"></script>
-<script src="ticket.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="ticket.js?v=4"></script>
+<script src="banner.js?v=1"></script>
+<script src="app.js?v=4"></script>
 </body></html>
